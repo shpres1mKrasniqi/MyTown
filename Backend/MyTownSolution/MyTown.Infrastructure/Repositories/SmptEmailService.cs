@@ -11,30 +11,40 @@ namespace MyTown.Infrastructure.Repositories
     public class SmtpEmailService : IEmailService
     {
         private readonly EmailSettings _settings;
+        private readonly PasswordResetSettings _passwordResetSettings;
+        private readonly string _senderEmail;
+        private readonly string _appPassword;
 
-        public SmtpEmailService(IOptions<EmailSettings> settings)
+        public SmtpEmailService(IOptions<EmailSettings> settings, IOptions<PasswordResetSettings> passwordResetSettings)
         {
             _settings = settings.Value;
+            _passwordResetSettings = passwordResetSettings.Value;
+
+            if (!_settings.IsConfigured)
+                throw new InvalidOperationException("SMTP email requires Email:SenderEmail and Email:AppPassword.");
+
+            _senderEmail = _settings.SenderEmail!;
+            _appPassword = _settings.AppPassword!;
         }
 
         public async Task SendPasswordResetCodeAsync(string toEmail, string firstName, string code)
         {
             var message = new MimeMessage();
-            message.From.Add(new MailboxAddress(_settings.SenderName, _settings.SenderEmail));
+            message.From.Add(new MailboxAddress(_settings.SenderName, _senderEmail));
             message.To.Add(new MailboxAddress(firstName, toEmail));
             message.Subject = "Kodi juaj për ndryshimin e fjalëkalimit";
 
             var bodyBuilder = new BodyBuilder
             {
                 HtmlBody = BuildEmailHtml(firstName, code),
-                TextBody = $"Përshëndetje {firstName},\nKodi juaj është: {code}\n\nKy kod është i vlefshëm për {_settings.ResetCodeExpirationMinutes} minuta.\n\nNëse nuk e keni kërkuar këtë, injoroni këtë email."
+                TextBody = $"Përshëndetje {firstName},\nKodi juaj është: {code}\n\nKy kod është i vlefshëm për {_passwordResetSettings.CodeExpirationMinutes} minuta.\n\nNëse nuk e keni kërkuar këtë, injoroni këtë email."
             };
 
             message.Body = bodyBuilder.ToMessageBody();
 
             using var client = new SmtpClient();
             await client.ConnectAsync(_settings.SmtpHost, _settings.SmtpPort, SecureSocketOptions.StartTls);
-            await client.AuthenticateAsync(_settings.SenderEmail, _settings.AppPassword);
+            await client.AuthenticateAsync(_senderEmail, _appPassword);
             await client.SendAsync(message);
             await client.DisconnectAsync(true);
         }
@@ -67,7 +77,7 @@ namespace MyTown.Infrastructure.Repositories
                             <span style="display:inline-block;background:#f0f4ff;border:1px solid #c7d7fd;border-radius:8px;padding:14px 36px;font-size:32px;font-weight:700;letter-spacing:10px;color:#1a56db;">{code}</span>
                           </div>
                           <p style="margin:0 0 8px;font-size:14px;color:#6b7280;">
-                            Ky kod është i vlefshëm për <strong>{_settings.ResetCodeExpirationMinutes} minuta</strong>.
+                            Ky kod është i vlefshëm për <strong>{_passwordResetSettings.CodeExpirationMinutes} minuta</strong>.
                           </p>
                           <p style="margin:0;font-size:14px;color:#6b7280;">
                             Nëse nuk e keni kërkuar këtë, injoroni këtë email. Llogaria juaj është e sigurt.

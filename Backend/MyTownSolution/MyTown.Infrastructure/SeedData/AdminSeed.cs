@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using MyTown.Domain.Entities;
 using MyTown.Infrastructure.Persistence.Data;
 
@@ -6,11 +7,11 @@ namespace MyTown.Infrastructure.SeedData
 {
     public class AdminSeed
     {
-        public static async Task SeedAdminAsync(MyTownDbContext context)
+        public static async Task SeedAdminAsync(MyTownDbContext context, AdminSeedSettings settings, ILogger logger)
         {
         
             var existingAdmin = await context.Users
-                .FirstOrDefaultAsync(u => u.Email == "admin@myTown.com");
+                .FirstOrDefaultAsync(u => u.Email == settings.Email);
 
             if (existingAdmin != null)
                 return;
@@ -23,13 +24,20 @@ namespace MyTown.Infrastructure.SeedData
                 throw new Exception("Admin role nuk ekziston!");
 
 
-            var adminPassword = Environment.GetEnvironmentVariable("DEFAULT_ADMIN_PASSWORD")
-                     ?? "DefaultLocalPassword123!";
+            if (string.IsNullOrWhiteSpace(settings.Password))
+            {
+                logger.LogWarning(
+                    "No administrator account was seeded. Set AdminSeed:Password (DEFAULT_ADMIN_PASSWORD) to create {AdminEmail}.",
+                    settings.Email);
+                return;
+            }
+
+            var adminPassword = settings.Password;
             var admin = new User
             {
                 FirstName = "Administrator",
                 LastName = "Krasniqi",
-                Email = "admin@myTown.com",
+                Email = settings.Email,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(adminPassword)
             };
             await context.Users.AddAsync(admin);

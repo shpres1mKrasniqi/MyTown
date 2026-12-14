@@ -20,7 +20,7 @@ namespace MyTown.Application.Services
         private readonly IStaffRepository _staffRepository;
         private readonly IPasswordResetTokenRepository _passwordResetTokenRepository;
         private readonly IEmailService _emailService;
-        private readonly EmailSettings _emailSettings;
+        private readonly PasswordResetSettings _passwordResetSettings;
         private readonly string _resetCodeSecretKey;
         private readonly ISettingRepository _settingRepository;
         private readonly IUserLockoutRepository _userLockoutRepository;
@@ -34,7 +34,7 @@ namespace MyTown.Application.Services
              IStaffRepository staffRepository,
             IPasswordResetTokenRepository passwordResetTokenRepository,
             IEmailService emailService,
-            IOptions<EmailSettings> emailSettings,
+            IOptions<PasswordResetSettings> passwordResetSettings,
             ISettingRepository settingRepository,
             IUserLockoutRepository userLockoutRepository)
         {
@@ -46,13 +46,11 @@ namespace MyTown.Application.Services
             _staffRepository = staffRepository;
             _passwordResetTokenRepository = passwordResetTokenRepository;
             _emailService = emailService;
-            _emailSettings = emailSettings.Value;
+            _passwordResetSettings = passwordResetSettings.Value;
             _settingRepository = settingRepository;
             _userLockoutRepository = userLockoutRepository;
 
-            _resetCodeSecretKey =
-                Environment.GetEnvironmentVariable("RESET_CODE_SECRET_KEY")
-                ?? throw new Exception("RESET_CODE_SECRET_KEY nuk u gjet në .env");
+            _resetCodeSecretKey = _passwordResetSettings.SecretKey;
         }
 
         public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
@@ -326,7 +324,7 @@ namespace MyTown.Application.Services
             var resetToken = new PasswordResetToken(
                 user.Id,
                 codeHash,
-                DateTime.UtcNow.AddMinutes(_emailSettings.ResetCodeExpirationMinutes)
+                DateTime.UtcNow.AddMinutes(_passwordResetSettings.CodeExpirationMinutes)
             );
 
             await _passwordResetTokenRepository.AddAsync(resetToken);

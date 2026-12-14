@@ -1,10 +1,12 @@
-using Azure;
-using Azure.AI.FormRecognizer.DocumentAnalysis;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using MyTown.API.Configuration;
+using MyTown.API.Extensions;
 using MyTown.API.Hubs.Problems;
 using MyTown.API.Hubs.Proposals;
 using MyTown.API.Hubs.Votat;
@@ -29,9 +31,20 @@ using System.Text;
 using QuestPDF.Infrastructure;
 
 
-DotNetEnv.Env.Load(".env");
+// Local development: load a .env file from the working directory (see .env.example).
+// Variables already set in the real environment take precedence over the file.
+var dotEnvPath = Path.Combine(Directory.GetCurrentDirectory(), ".env");
+if (File.Exists(dotEnvPath))
+{
+    DotNetEnv.Env.NoClobber().Load(dotEnvPath);
+}
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configuration: appsettings*.json < legacy .env names (JWT_SECRET_KEY, ...) < Section__Key environment variables < command line.
+// All settings are bound to typed, validated options; see Extensions/ServiceCollectionExtensions.cs.
+builder.Configuration.AddLegacyEnvironmentVariables();
+builder.Services.AddMyTownOptions();
 
 //Quest PDF
 QuestPDF.Settings.License = LicenseType.Community;
@@ -43,91 +56,63 @@ builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateDepartmentValidator>();
 builder.Services.AddOpenApi();
 
-// Databaza
-var connectionString = Environment.GetEnvironmentVariable("CONNECTION_STRING");
-if (string.IsNullOrEmpty(connectionString))
-    throw new Exception("CONNECTION_STRING nuk u gjet në .env");
+// Databaza (connection string validated at startup through DatabaseSettings)
+builder.Services.AddDbContext<MyTownDbContext>((serviceProvider, options) =>
+    options.UseSqlServer(serviceProvider.GetRequiredService<IOptions<DatabaseSettings>>().Value.ConnectionString));
 
-builder.Services.AddDbContext<MyTownDbContext>(options =>
-    options.UseSqlServer(connectionString));
-
-
-//Databaza e Mongos:
-builder.Services.Configure<MongoSettings>(options =>
-{
-    options.ConnectionString = Environment.GetEnvironmentVariable("MONGO_CONNECTION_STRING");
-    options.Database = Environment.GetEnvironmentVariable("MONGO_DATABASE");
-});
-
-// JwtSetingsat
-var jwtSettings = new JwtSettings
-{
-    SecretKey = Environment.GetEnvironmentVariable("JWT_SECRET_KEY") ?? throw new Exception("JWT_SECRET_KEY nuk u gjet"),
-    Issuer = Environment.GetEnvironmentVariable("JWT_ISSUER") ?? throw new Exception("JWT_ISSUER nuk u gjet"),
-    Audience = Environment.GetEnvironmentVariable("JWT_AUDIENCE") ?? throw new Exception("JWT_AUDIENCE nuk u gjet"),
-    AccessTokenExpirationMinutes = int.Parse(Environment.GetEnvironmentVariable("JWT_ACCESS_TOKEN_MINUTES") ?? throw new Exception("JWT_ACCESS_TOKEN_MINUTES nuk u gjet")),
-    RefreshTokenExpirationDays = int.Parse(Environment.GetEnvironmentVariable("JWT_REFRESH_TOKEN_DAYS") ?? throw new Exception("JWT_REFRESH_TOKEN_DAYS nuk u gjet"))
-};
-
-builder.Services.Configure<JwtSettings>(options =>
-{
-    options.SecretKey = jwtSettings.SecretKey;
-    options.Issuer = jwtSettings.Issuer;
-    options.Audience = jwtSettings.Audience;
-    options.AccessTokenExpirationMinutes = jwtSettings.AccessTokenExpirationMinutes;
-    options.RefreshTokenExpirationDays = jwtSettings.RefreshTokenExpirationDays;
-});
-
-//Qelsi i Tokenit:
-
-var qelsiSekreti = Environment.GetEnvironmentVariable("REFRESH_TOKEN_SECRET_KEY");
-
-
-// Pjesa e Authit
+// Pjesa e Authit: JWT from the "accessToken" HttpOnly cookie, settings from the "Jwt" section
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
 })
-.AddJwtBearer(options =>
-{
-    options.TokenValidationParameters = new TokenValidationParameters
-    {
-        ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
-        ValidateIssuer = true,
-        ValidateAudience = true,
-        ValidIssuer = jwtSettings.Issuer,
-        ValidAudience = jwtSettings.Audience,
-        ClockSkew = TimeSpan.Zero,
-        RoleClaimType = ClaimTypes.Role,
-        NameClaimType = ClaimTypes.NameIdentifier
-    };
+.AddJwtBearer();
 
-    options.Events = new JwtBearerEvents
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<IOptions<JwtSettings>>((options, jwtOptions) =>
     {
-        OnMessageReceived = context =>
+        var jwtSettings = jwtOptions.Value;
+
+        options.TokenValidationParameters = new TokenValidationParameters
         {
-            if (context.Request.Cookies.ContainsKey("accessToken"))
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidIssuer = jwtSettings.Issuer,
+            ValidAudience = jwtSettings.Audience,
+            ClockSkew = TimeSpan.Zero,
+            RoleClaimType = ClaimTypes.Role,
+            NameClaimType = ClaimTypes.NameIdentifier
+        };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
             {
-                context.Token = context.Request.Cookies["accessToken"];
+                if (context.Request.Cookies.ContainsKey("accessToken"))
+                {
+                    context.Token = context.Request.Cookies["accessToken"];
+                }
+                return Task.CompletedTask;
             }
-            return Task.CompletedTask;
-        }
-    };
-});
-//CORS
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowFrontend", policy =>
-    {
-        policy
-            .WithOrigins("http://localhost:5173")
-          .AllowAnyHeader()
-            .AllowAnyMethod()
-            .AllowCredentials();
+        };
     });
-});
+
+//CORS: allowed origins from the "Cors" section (Development allows http://localhost:5173)
+builder.Services.AddCors();
+builder.Services.AddOptions<CorsOptions>()
+    .Configure<IOptions<CorsSettings>>((options, corsSettings) =>
+    {
+        options.AddPolicy(CorsSettings.FrontendPolicy, policy =>
+        {
+            policy
+                .WithOrigins(corsSettings.Value.AllowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials();
+        });
+    });
 
 // Repot
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -167,7 +152,7 @@ builder.Services.AddScoped<IPostInteractionService, PostInteractionService>();
 builder.Services.AddScoped<IRealtimeInteractionNotifier, RealtimeInteractionNotifier>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
-builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+builder.Services.AddEmailDelivery();
 builder.Services.AddScoped<IEventService, EventService>();
 builder.Services.AddScoped<IEventReactionService, EventReactionService>();
 builder.Services.AddScoped<IProjectProposalService, ProjectProposalService>();
@@ -183,39 +168,8 @@ builder.Services.AddScoped<IAdvancedMeetingRequestSearch, AdvancedMeetingRequest
 builder.Services.AddScoped<IDataExchangeService, DataExchangeService>();
 builder.Services.AddScoped<IWorkScheduleService, WorkScheduleService>();
 
-var emailSettings = new EmailSettings
-{
-    SmtpHost = Environment.GetEnvironmentVariable("EMAIL_SMTP_HOST") ?? "smtp.gmail.com",
-    SmtpPort = int.Parse(Environment.GetEnvironmentVariable("EMAIL_SMTP_PORT") ?? "587"),
-    SenderEmail = Environment.GetEnvironmentVariable("EMAIL_SENDER") ?? throw new Exception("EMAIL_SENDER nuk u gjet"),
-    SenderName = Environment.GetEnvironmentVariable("EMAIL_SENDER_NAME") ?? "MyTown",
-    AppPassword = Environment.GetEnvironmentVariable("EMAIL_APP_PASSWORD") ?? throw new Exception("EMAIL_APP_PASSWORD nuk u gjet"),
-    ResetCodeExpirationMinutes = int.Parse(Environment.GetEnvironmentVariable("EMAIL_RESET_CODE_EXPIRATION_MINUTES") ?? "15")
-};
-
-builder.Services.Configure<EmailSettings>(options =>
-{
-    options.SmtpHost = emailSettings.SmtpHost;
-    options.SmtpPort = emailSettings.SmtpPort;
-    options.SenderEmail = emailSettings.SenderEmail;
-    options.SenderName = emailSettings.SenderName;
-    options.AppPassword = emailSettings.AppPassword;
-    options.ResetCodeExpirationMinutes = emailSettings.ResetCodeExpirationMinutes;
-});
-
-
-
-builder.Services.AddSingleton(sp =>
-{
-    var endpoint = Environment.GetEnvironmentVariable("AZURE_DOC_ENDPOINT");
-    var key = Environment.GetEnvironmentVariable("AZURE_DOC_KEY");
-
-    return new DocumentAnalysisClient(
-        new Uri(endpoint),
-        new AzureKeyCredential(key));
-});
-
-builder.Services.AddScoped<IIdScanService, AzureIdScanService>();
+// Optional: Azure ID-card scanning (falls back to "not configured" when the settings are absent)
+builder.Services.AddIdScanning();
 
 //DI per mongo:
 builder.Services.AddSingleton<MongoDbContext>();
@@ -300,7 +254,10 @@ if (app.Environment.IsDevelopment())
 
     await RoleSeed.SeedRoleAsync(dbContext);
     await PermissionSeed.SeedPermissionsAsync(dbContext);
-    await AdminSeed.SeedAdminAsync(dbContext);
+    await AdminSeed.SeedAdminAsync(
+        dbContext,
+        scope.ServiceProvider.GetRequiredService<IOptions<AdminSeedSettings>>().Value,
+        app.Logger);
     await SettingsSeed.SeedSettingsAsync(dbContext);
 }
 
@@ -315,14 +272,19 @@ using (var scope = app.Services.CreateScope())
         await mongoContext.Database.RunCommandAsync<MongoDB.Bson.BsonDocument>(command);
         await mongoContext.EnsureIndexesAsync();
 
-        Console.WriteLine(" MongoDB u lidh me sukses!");
+        app.Logger.LogInformation("MongoDB connection established.");
     }
     catch (Exception ex)
     {
-        Console.WriteLine(" MongoDB nuk u lidh:");
-        Console.WriteLine(ex.Message);
+        app.Logger.LogWarning(ex,
+            "MongoDB is not reachable or not configured; likes, comments, reactions and votes are unavailable until it is.");
     }
 }
+
+app.Logger.LogInformation(
+    "Optional integrations: email delivery {EmailState}, ID scanning {IdScanState}.",
+    app.Services.GetRequiredService<IOptions<EmailSettings>>().Value.IsConfigured ? "enabled" : "disabled",
+    app.Services.GetRequiredService<IOptions<AzureDocumentIntelligenceSettings>>().Value.IsConfigured ? "enabled" : "disabled");
 
 // --- HTTP PIPELINE ---
 if (app.Environment.IsDevelopment())
@@ -332,7 +294,7 @@ if (app.Environment.IsDevelopment())
 
 //app.UseHttpsRedirection();
 app.UseRouting();
-app.UseCors("AllowFrontend");
+app.UseCors(CorsSettings.FrontendPolicy);
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -20,7 +20,7 @@ namespace MyTown.Application.Services
         public TokenService(IOptions<JwtSettings> jwtSettings)
         {
             _jwtSettings = jwtSettings.Value;
-            _refreshTokenSecretKey = Environment.GetEnvironmentVariable("REFRESH_TOKEN_SECRET_KEY") ?? "Nuk u gjet Refresh Token Sekreti";
+            _refreshTokenSecretKey = _jwtSettings.RefreshTokenSecretKey;
         }
 
         public string HashRefreshToken(string refreshToken)
