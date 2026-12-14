@@ -224,8 +224,17 @@ MyTown is a municipal e-government platform (Kosovo municipalities, "komuna"). T
   - `e289282` feat(config): typed, validated configuration with optional integrations
   - `9f42485` chore(repo): stop tracking runtime files and tidy the repository root
   - `8cf987d` fix(frontend): configurable API URL, lint errors and dependency cleanup
-  - docs: this file
-- [ ] 2.8 One-time formatting commit (`dotnet format` + `prettier --write`, 49 frontend files) – **awaiting decision**. Reformatting touches most files and will conflict with the open branches `feature/events`, `rikthim-branch` and `rinor-notifications`.
+  - `75860b0` docs: add PROJECT_IMPROVEMENT_PLAN.md with the audit, roadmap and Phase 2 results
+  - `b8b3cc1` style: apply dotnet format and Prettier across the codebase (2.8, formatting only)
+  - chore: add `.git-blame-ignore-revs` and record the formatting pass in this file
+- [x] 2.8 One-time formatting pass, kept in its own commit and listed in `.git-blame-ignore-revs`
+  - The other branches (`feature/events`, `rikthim-branch`, `rinor-notifications`) were checked first: all are already fully merged into `main`, so the reformat causes no conflicts there.
+  - `dotnet format whitespace`, 233 backend files: indentation, trailing whitespace and final newlines. UTF-8 byte-order marks were removed as `.editorconfig` specifies (`charset = utf-8`). No file has a non-whitespace change.
+  - `prettier --write`, 49 frontend files
+  - Verified behavior-neutral:
+    - Release DLLs built without PDBs are **byte-identical** before and after.
+    - The production bundle is identical except 4 chunks where Prettier moved a JSX text space into `{" "}`, which renders the same text.
+  - `dotnet format whitespace --verify-no-changes` and `prettier --check` now pass, so CI (Phase 6) can enforce both.
 
 #### Phase 2 validation results (2026-12-14)
 
@@ -239,6 +248,7 @@ MyTown is a municipal e-government platform (Kosovo municipalities, "komuna"). T
 | Frontend `eslint .` | **0 errors**, 9 warnings (exhaustive-deps) |
 | Frontend `vite build` | OK; no `localhost` in the production bundle; largest chunk 409 kB / 134 kB gzip (was 378 / 124, from the newer axios and react-router) |
 | `npm audit` | **0 vulnerabilities** |
+| Formatting (2.8) | `dotnet format whitespace --verify-no-changes` OK; `prettier --check` OK; DLLs byte-identical; bundle content identical apart from 4 equivalent JSX spaces; ESLint 0 errors |
 | Not verifiable here | Runs against SQL Server/MongoDB (no instances or Docker in the sandbox); Development-mode startup (seeding needs SQL Server) |
 
 #### Changes the team must know about (Phase 2)
@@ -246,6 +256,8 @@ MyTown is a municipal e-government platform (Kosovo municipalities, "komuna"). T
 - **There is no default admin password.** Set `DEFAULT_ADMIN_PASSWORD` (or `AdminSeed__Password`) before the first Development run on an empty database.
 - Real environment variables now override `.env`. Previously `.env` overwrote them.
 - SMTP and Azure OCR are optional; the API starts without them.
+- Files are now saved as UTF-8 **without** a byte-order mark (`.editorconfig`); Visual Studio follows this automatically.
+- To hide the formatting commit from `git blame` locally, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once (GitHub applies the file automatically).
 - When this branch is merged, `git pull` removes the 21 previously tracked images under `wwwroot/images/issues/` from teammates' working copies. Anyone whose local database references them should back the folder up before pulling.
 - Finding status:
   - Resolved: SEC-17 and the vulnerable NuGet packages, ARC-04, OPS-04, BUG-13, BUG-14.
@@ -320,3 +332,4 @@ MyTown is a municipal e-government platform (Kosovo municipalities, "komuna"). T
 |---|---|---|---|
 | 2026-12-14 | 1 | Repository cloned locally; full audit; this plan created | Frontend build OK; lint 38 errors / 9 warnings; npm audit high findings; backend build blocked |
 | 2026-12-14 | 2 | Work branch; central package management, analyzers and NuGet audit; vulnerable packages fixed; typed, validated configuration with legacy `.env` support; optional SMTP/OCR; hard-coded secrets removed; repository hygiene; frontend env-based API URL, lint 38 → 0 errors, dependency cleanup | Backend clean CI build 0 errors / 166 warnings, 0 vulnerable packages; startup smoke tests; frontend lint 0 errors, build OK, npm audit 0 |
+| 2026-12-14 | 2.8 | One-time formatting pass (`b8b3cc1`): dotnet format whitespace (233 files) and Prettier (49 files); `.git-blame-ignore-revs` | Format checks pass; Release DLLs byte-identical; bundle identical apart from 4 equivalent JSX spaces |
