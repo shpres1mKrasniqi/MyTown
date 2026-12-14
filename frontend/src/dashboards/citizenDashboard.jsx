@@ -47,8 +47,7 @@ export default function CitizenDashboard() {
   const [deptCount, setDeptCount] = useState(0);
   const navigate = useNavigate();
 
-  const { notifications, unreadCount, markAsRead, markAllAsRead } =
-    useCitizenNotifications();
+  useCitizenNotifications();
 
   const [stats, setStats] = useState({
     requests: 0,

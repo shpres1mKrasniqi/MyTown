@@ -32,7 +32,7 @@ export default function MeetingRequestsSearch() {
       });
       toast.success("Statusi u përditësua me sukses!");
       setRefreshKey((prev) => prev + 1);
-    } catch (err) {
+    } catch {
       toast.error("Gabim gjatë përditësimit të statusit");
     }
   };

@@ -4,6 +4,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsive
 import { ProposalService } from "../services/proposalService";
 import { ProposalVoteService } from "../services/voteService";
 import { BarChart2 } from "lucide-react";
+import { hubUrl } from "../config/api";
 
 const ProposalsChart = () => {
   const [chartData, setChartData] = useState([]);
@@ -41,7 +42,7 @@ const ProposalsChart = () => {
 
     // Lidhja me SignalR për përditësim real-time
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl("https://localhost:7214/hubs/votat")
+      .withUrl(hubUrl("votat"))
       .withAutomaticReconnect()
       .build();
 

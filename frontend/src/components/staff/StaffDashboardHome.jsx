@@ -15,8 +15,6 @@ import {
 const COLORS = ["#10b981", "#f59e0b", "#ef4444"];
 
 export default function StaffDashboardHome({
-  loading,
-  error,
   dbEvents,
   stats,
   setActivePage,

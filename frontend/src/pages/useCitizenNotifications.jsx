@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import * as signalR from "@microsoft/signalr";
 import { notificationService } from "../services/notificationService";
+import { hubUrl } from "../config/api";
 
 export function useCitizenNotifications() {
     const [notifications, setNotifications] = useState([]);
@@ -12,7 +13,7 @@ export function useCitizenNotifications() {
         try {
             const res = await notificationService.getAll();
             setNotifications(res.data);
-        } catch (err) {
+        } catch {
             console.error("Gabim gjate marrjes se njoftimeve");
         } finally {
             setLoading(false);
@@ -23,7 +24,7 @@ export function useCitizenNotifications() {
         fetchNotifications();
 
         const connection = new signalR.HubConnectionBuilder()
-            .withUrl("https://localhost:7214/hubs/notifications")
+            .withUrl(hubUrl("notifications"))
             .withAutomaticReconnect()
             .build();
 

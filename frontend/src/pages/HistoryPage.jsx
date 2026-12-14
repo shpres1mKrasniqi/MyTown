@@ -13,7 +13,7 @@ import {
 function HistoryPage() {
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm] = useState("");
   const [selectedType, setSelectedType] = useState("");
 
   const fetchHistory = async () => {

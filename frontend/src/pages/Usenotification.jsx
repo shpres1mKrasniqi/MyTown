@@ -4,8 +4,9 @@ import { ToastContainer } from "react-toastify";
 import { notificationService } from "../services/notificationService";
 import { toast } from "react-toastify";
 import { currentUser } from "../services/authService";
+import { hubUrl } from "../config/api";
 
-export function useNotifications(userId) {
+export function useNotifications() {
     const [notifications, setNotifications] = useState([]);
     const [loading,setLoading] = useState(true);
 
@@ -15,7 +16,7 @@ export function useNotifications(userId) {
         try{
             const res = await notificationService.getAll();
             setNotifications(res.data);
-        }catch (err){
+        }catch {
             toast.error("Gabim gjate marrjes se njoftimeve");
         }finally{
             setLoading(false);
@@ -37,7 +38,7 @@ useEffect(() => {
     
 
         connection = new signalR.HubConnectionBuilder()
-            .withUrl("https://localhost:7214/hubs/notifications")
+            .withUrl(hubUrl("notifications"))
             .withAutomaticReconnect()
             .build();
 

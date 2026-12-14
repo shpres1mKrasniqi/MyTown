@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { IssueService } from "../services/IssueServices";
 import { toast } from "react-toastify";
 import { 
@@ -23,7 +23,6 @@ export default function MenaxhoIssues() {
   const [totalCount, setTotalCount] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState({ searchTerm: "", status: null });
-  const navigate = useNavigate();
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 

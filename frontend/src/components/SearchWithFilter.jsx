@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { komunaService } from "../services/komunaService";
 export default function SearchWithFilter({
   onSearch,
   municipalities = [],

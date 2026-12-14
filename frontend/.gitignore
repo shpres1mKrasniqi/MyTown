@@ -127,3 +127,7 @@ docker-compose.override.yml
 #Pjesa per imazhet
 #==========================
 wwwroot/images/*
+# =========================
+# Vite build output
+# =========================
+dist/

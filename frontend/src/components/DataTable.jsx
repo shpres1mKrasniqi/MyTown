@@ -4,7 +4,6 @@ import { Calendar, Info, Check, X, Edit2, Trash2 } from "lucide-react";
 export default function DataTable({
   columns = [],
   data = [],
-  onStatusUpdate,
   onEdit,
   onDelete,
 }) {
@@ -53,13 +52,6 @@ export default function DataTable({
     }
   };
 
-  const handleAction = async (id, newStatus) => {
-    if (onStatusUpdate) {
-      onStatusUpdate(id, newStatus);
-    } else {
-      console.log(`U kërkua ndryshimi i statusit për id: ${id} në ${newStatus}`);
-    }
-  };
 
   if (!Array.isArray(data) || data.length === 0) {
     return (

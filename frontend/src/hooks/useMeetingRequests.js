@@ -10,7 +10,7 @@ export default function useMeetingRequests() {
     try {
       const res = await meetingService.getAll();
       setRequests(res.data);
-    } catch (err) {
+    } catch {
       setError("Gabim gjatë marrjes së të dhënave");
     }
   };

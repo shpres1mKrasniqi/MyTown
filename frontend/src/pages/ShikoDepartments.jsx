@@ -4,12 +4,10 @@ import { Building2, ArrowRight, MapPin } from "lucide-react";
 
 export default function ShikoDepartments() {
   const [depts, setDepts] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     departmentService.getAll()
-      .then(res => setDepts(res.data))
-      .finally(() => setLoading(false));
+      .then(res => setDepts(res.data));
   }, []);
 
   return (

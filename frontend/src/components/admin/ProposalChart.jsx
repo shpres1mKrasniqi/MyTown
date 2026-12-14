@@ -12,6 +12,7 @@ import {
 import { ProposalService } from "../../services/proposalService";
 import { ProposalVoteService } from "../../services/voteService";
 import { BarChart2 } from "lucide-react";
+import { hubUrl } from "../../config/api";
 
 const COLORS = ["#10b981", "#ef4444"];
 
@@ -33,7 +34,9 @@ const ProposalsChart = () => {
             const voteRes = await ProposalVoteService.getVotes(p.id);
             totalPro += voteRes.data.forVotes || 0;
             totalKunder += voteRes.data.againstVotes || 0;
-          } catch {}
+          } catch {
+            // A proposal whose votes cannot be loaded counts as zero votes.
+          }
         }),
       );
 
@@ -52,7 +55,7 @@ const ProposalsChart = () => {
     fetchChartData();
 
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl("https://localhost:7214/hubs/votat")
+      .withUrl(hubUrl("votat"))
       .withAutomaticReconnect()
       .build();
 

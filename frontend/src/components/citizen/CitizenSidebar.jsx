@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import Cookies from "js-cookie";
 import LogoutButton from "../LogoutButton";
 import {
   LayoutDashboard,
@@ -74,16 +73,6 @@ const MENU = [
 
 export default function CitizenSidebar({ activePage }) {
   const navigate = useNavigate();
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
-    Cookies.remove("accessToken");
-    navigate("/login", { replace: true });
-  };
 
   return (
     <aside className="w-64 bg-white border-r border-slate-200 flex flex-col justify-between">
