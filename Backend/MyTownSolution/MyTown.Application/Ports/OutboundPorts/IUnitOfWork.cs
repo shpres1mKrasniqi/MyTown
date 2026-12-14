@@ -1,4 +1,4 @@
-﻿namespace MyTown.Application.Ports.OutboundPorts
+namespace MyTown.Application.Ports.OutboundPorts
 {
     public interface IUnitOfWork
     {

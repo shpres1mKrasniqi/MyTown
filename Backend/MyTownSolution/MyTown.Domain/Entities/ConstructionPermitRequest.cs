@@ -20,7 +20,7 @@ namespace MyTown.Domain
 
         private ConstructionPermitRequest() { }
 
-        public ConstructionPermitRequest(int citizenId,int komunaId, string title, string description)
+        public ConstructionPermitRequest(int citizenId, int komunaId, string title, string description)
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Title is required");

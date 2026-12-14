@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.DTOs.IdScan;
 using MyTown.Application.Ports.InboundPorts;
@@ -30,7 +30,7 @@ namespace MyTown.API.Controllers
                 if (!IsAllowedMimeType(document.ContentType))
                     return BadRequest("Only JPEG, PNG, or PDF documents are accepted.");
 
-                if (document.Length > 5 * 1024 * 1024) 
+                if (document.Length > 5 * 1024 * 1024)
                     return BadRequest("File size must not exceed 5MB.");
 
                 await using var stream = document.OpenReadStream();

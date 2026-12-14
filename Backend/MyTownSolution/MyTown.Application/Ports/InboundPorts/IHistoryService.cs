@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.History;
+using MyTown.Application.DTOs.History;
 
 namespace MyTown.Application.Ports.InboundPorts
 {

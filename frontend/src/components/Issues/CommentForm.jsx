@@ -24,9 +24,12 @@ export default function CommentForm({ value, setValue, onSubmit }) {
         className="flex-1 text-sm outline-none placeholder-gray-400 bg-transparent"
         placeholder="Shto koment..."
       />
-      
+
       {text?.trim() && (
-        <button type="submit" className="text-sm font-semibold text-blue-500 hover:text-blue-700">
+        <button
+          type="submit"
+          className="text-sm font-semibold text-blue-500 hover:text-blue-700"
+        >
           Posto
         </button>
       )}

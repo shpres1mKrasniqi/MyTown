@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.DTOs.Citizens;
 using MyTown.Application.Ports.InboundPorts;
 using System.Security.Claims;
@@ -7,7 +7,7 @@ namespace MyTown.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
- 
+
     public class CitizenController : ControllerBase
     {
         private readonly ICitizenService _citizenService;
@@ -17,7 +17,7 @@ namespace MyTown.Api.Controllers
             _citizenService = citizenService;
         }
 
-        
+
         [HttpPost]
         //[AllowAnonymous]
         public async Task<IActionResult> CreateCitizen([FromBody] CreateCitizenDto dto)
@@ -43,7 +43,7 @@ namespace MyTown.Api.Controllers
             }
         }
 
-      
+
         [HttpGet]
         //[Authorize(Policy = Permissions.CanViewCitizen)]
         public async Task<IActionResult> GetAllCitizens()
@@ -53,7 +53,7 @@ namespace MyTown.Api.Controllers
             return Ok(citizens);
         }
 
-     
+
         [HttpGet("{id}")]
         //[Authorize(Policy = Permissions.CanViewCitizen)]
         public async Task<IActionResult> GetCitizenById(int id)
@@ -62,7 +62,7 @@ namespace MyTown.Api.Controllers
             {
                 var citizen = await _citizenService.GetCitizenByIdAsync(id);
 
-              
+
 
                 return Ok(citizen);
             }
@@ -72,7 +72,7 @@ namespace MyTown.Api.Controllers
             }
         }
 
-    
+
         [HttpPut("{id}")]
         //[Authorize(Policy = Permissions.CanEditCitizen)]
         public async Task<IActionResult> UpdateCitizen(int id, [FromBody] UpdateCitizenDto dto)
@@ -98,7 +98,7 @@ namespace MyTown.Api.Controllers
             }
         }
 
-        
+
         [HttpDelete("{id}")]
         //[Authorize(Policy = Permissions.CanDeleteCitizen)]
         public async Task<IActionResult> DeleteCitizen(int id)

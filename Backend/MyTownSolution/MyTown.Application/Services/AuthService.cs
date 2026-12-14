@@ -138,7 +138,7 @@ namespace MyTown.Application.Services
             {
                 var maxAttemptsSetting = await _settingRepository.GetByKeyAsync("LOGIN_MAX_FAILED_ATTEMPTS");
                 var lockoutMinutesSetting = await _settingRepository.GetByKeyAsync("LOGIN_LOCKOUT_MINUTES");
-                
+
                 int maxAttempts = maxAttemptsSetting != null ? int.Parse(maxAttemptsSetting.Value) : 5;
                 int lockoutMinutes = lockoutMinutesSetting != null ? int.Parse(lockoutMinutesSetting.Value) : 10;
 
@@ -178,7 +178,7 @@ namespace MyTown.Application.Services
                 lockout.LockoutEnd = null;
                 await _userLockoutRepository.UpdateAsync(lockout);
             }
-            
+
             var citizen = await _citizenRepository.GetByUserIdAsync(user.Id);
             var staff = await _staffRepository.GetByUserIdAsync(user.Id);
 

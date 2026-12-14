@@ -13,7 +13,9 @@ export default function IssueActions({ social, onLike }) {
           }`}
         />
         {social?.likeCount > 0 && (
-          <span className="text-sm font-semibold text-gray-700">{social.likeCount}</span>
+          <span className="text-sm font-semibold text-gray-700">
+            {social.likeCount}
+          </span>
         )}
       </button>
     </div>

@@ -22,7 +22,7 @@ export default function useIssueSocial() {
         } catch {
           map[issue.id] = { likeCount: 0, likedByMe: false, comments: [] };
         }
-      })
+      }),
     );
     setSocialByIssue(map);
   };

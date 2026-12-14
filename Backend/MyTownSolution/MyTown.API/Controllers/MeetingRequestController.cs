@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
@@ -41,7 +41,7 @@ namespace MyTown.API.Controllers
                 {
                     return BadRequest("CitizenId is required.");
                 }
-                if(komunaId == null)
+                if (komunaId == null)
                 {
                     return BadRequest("KomunaId is required.");
                 }

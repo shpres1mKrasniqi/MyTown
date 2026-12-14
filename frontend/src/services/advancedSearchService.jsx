@@ -10,20 +10,20 @@ export const advancedSearchService = {
     return response;
   },
   searchStaff: async (params) => {
-  const response = await api.get("/AdvancedSearch/staff", {
-    params,
-    withCredentials: true,
-  });
+    const response = await api.get("/AdvancedSearch/staff", {
+      params,
+      withCredentials: true,
+    });
 
-  return response;
-},
+    return response;
+  },
 
-searchDepartments: (params) =>
-  api.get("/AdvancedSearch/departments", {
-    params,
-    withCredentials: true,
-  }),
-   searchIssues: async (filters) => {
+  searchDepartments: (params) =>
+    api.get("/AdvancedSearch/departments", {
+      params,
+      withCredentials: true,
+    }),
+  searchIssues: async (filters) => {
     const params = {
       ...filters,
       title: filters.title?.trim() || "",

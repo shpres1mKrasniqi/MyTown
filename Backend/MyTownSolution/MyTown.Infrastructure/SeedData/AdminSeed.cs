@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using MyTown.Domain.Entities;
 using MyTown.Infrastructure.Persistence.Data;
@@ -9,14 +9,14 @@ namespace MyTown.Infrastructure.SeedData
     {
         public static async Task SeedAdminAsync(MyTownDbContext context, AdminSeedSettings settings, ILogger logger)
         {
-        
+
             var existingAdmin = await context.Users
                 .FirstOrDefaultAsync(u => u.Email == settings.Email);
 
             if (existingAdmin != null)
                 return;
 
-     
+
             var adminRole = await context.Roles
                 .FirstOrDefaultAsync(r => r.Name == "Admin");
 
@@ -41,9 +41,9 @@ namespace MyTown.Infrastructure.SeedData
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(adminPassword)
             };
             await context.Users.AddAsync(admin);
-            await context.SaveChangesAsync(); 
+            await context.SaveChangesAsync();
 
-           
+
             var userRole = new UserRole
             {
                 UserId = admin.Id,

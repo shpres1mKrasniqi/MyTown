@@ -1,4 +1,4 @@
-﻿
+
 using MyTown.Application.DTOs.Issues;
 using MyTown.Application.DTOs.StaffProfiles;
 

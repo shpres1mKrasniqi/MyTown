@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.Files;
+using MyTown.Application.DTOs.Files;
 using MyTown.Domain.Enums;
 using System;
 using System.Collections.Generic;

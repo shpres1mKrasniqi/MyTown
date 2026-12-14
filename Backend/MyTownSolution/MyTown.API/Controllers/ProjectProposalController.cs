@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using MyTown.API.Hubs.Proposals;
@@ -13,7 +13,7 @@ namespace MyTown.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    
+
     public class ProjectProposalController : ControllerBase
     {
         private readonly IProjectProposalService _projectProposalService;
@@ -36,7 +36,7 @@ namespace MyTown.API.Controllers
         {
             var userId = GetUserId();
 
-            
+
 
             if (userId == null)
                 return Unauthorized("User ID is missing in the token.");
@@ -83,9 +83,9 @@ namespace MyTown.API.Controllers
             }
             catch (Exception e)
             {
-                return BadRequest(new { e.Message });   
+                return BadRequest(new { e.Message });
             }
-           
+
         }
 
         [HttpGet]
@@ -98,7 +98,7 @@ namespace MyTown.API.Controllers
             }
             catch (Exception e)
             {
-                return BadRequest(new { e.Message});
+                return BadRequest(new { e.Message });
             }
         }
 
@@ -130,7 +130,7 @@ namespace MyTown.API.Controllers
         }
 
         [HttpPut("{proposalId}")]
-        [Authorize(Policy =Permissions.CanEditProjectProposal)]
+        [Authorize(Policy = Permissions.CanEditProjectProposal)]
         public async Task<IActionResult> Update(int proposalId, [FromForm] UpdateProjectProposalDto dto)
         {
             try

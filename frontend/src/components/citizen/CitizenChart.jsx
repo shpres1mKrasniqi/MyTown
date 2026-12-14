@@ -66,8 +66,8 @@ export default function CitizenChart() {
       ]);
 
       const pending =
-        meetings.filter((m) =>Number(m.status) === 0).length +
-        permits.filter((p) =>Number(p.status) === 0).length;
+        meetings.filter((m) => Number(m.status) === 0).length +
+        permits.filter((p) => Number(p.status) === 0).length;
 
       const approved =
         meetings.filter((m) => m.status === 1).length +
@@ -83,72 +83,75 @@ export default function CitizenChart() {
         { name: "Refuzuar", value: rejected },
       ]);
       const months = [
-  "Jan",
-  "Shk",
-  "Mar",
-  "Pri",
-  "Maj",
-  "Qer",
-  "Kor",
-  "Gush",
-  "Sht",
-  "Tet",
-  "Nën",
-  "Dhj",
-];
+        "Jan",
+        "Shk",
+        "Mar",
+        "Pri",
+        "Maj",
+        "Qer",
+        "Kor",
+        "Gush",
+        "Sht",
+        "Tet",
+        "Nën",
+        "Dhj",
+      ];
 
-const monthlyStats = months.map((month) => ({
-  month,
-  proposals: 0,
-  meetings: 0,
-  permits: 0,
-  events: 0,
-}));
+      const monthlyStats = months.map((month) => ({
+        month,
+        proposals: 0,
+        meetings: 0,
+        permits: 0,
+        events: 0,
+      }));
 
-proposals.forEach((p) => {
-  if (p.createdAt) {
-    const month = new Date(p.createdAt).getMonth();
-    monthlyStats[month].proposals++;
-  }
-});
+      proposals.forEach((p) => {
+        if (p.createdAt) {
+          const month = new Date(p.createdAt).getMonth();
+          monthlyStats[month].proposals++;
+        }
+      });
 
-meetings.forEach((m) => {
-  if (m.createdAt) {
-    const month = new Date(m.createdAt).getMonth();
-    monthlyStats[month].meetings++;
-  }
-});
+      meetings.forEach((m) => {
+        if (m.createdAt) {
+          const month = new Date(m.createdAt).getMonth();
+          monthlyStats[month].meetings++;
+        }
+      });
 
-permits.forEach((p) => {
-  if (p.createdAt) {
-    const month = new Date(p.createdAt).getMonth();
-    monthlyStats[month].permits++;
-  }
-});
+      permits.forEach((p) => {
+        if (p.createdAt) {
+          const month = new Date(p.createdAt).getMonth();
+          monthlyStats[month].permits++;
+        }
+      });
 
-events.forEach((e) => {
-  if (e.createdAt) {
-    const month = new Date(e.createdAt).getMonth();
-    monthlyStats[month].events++;
-  }
-});
+      events.forEach((e) => {
+        if (e.createdAt) {
+          const month = new Date(e.createdAt).getMonth();
+          monthlyStats[month].events++;
+        }
+      });
 
-setMonthlyData(monthlyStats);
-console.log("STATUS CHECK meetings:", meetings.map(m => m.status));
-console.log("STATUS CHECK proposals:", proposals.map(p => p.status));
+      setMonthlyData(monthlyStats);
+      console.log(
+        "STATUS CHECK meetings:",
+        meetings.map((m) => m.status),
+      );
+      console.log(
+        "STATUS CHECK proposals:",
+        proposals.map((p) => p.status),
+      );
     } catch (err) {
       console.error(err);
     }
   };
 
-
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
       {/* Activity Chart */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <h2 className="text-lg font-semibold mb-4">
-          Aktivitetet e Mia
-        </h2>
+        <h2 className="text-lg font-semibold mb-4">Aktivitetet e Mia</h2>
 
         <ResponsiveContainer width="100%" height={320}>
           <BarChart data={activityData}>
@@ -163,9 +166,7 @@ console.log("STATUS CHECK proposals:", proposals.map(p => p.status));
 
       {/* Status Chart */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <h2 className="text-lg font-semibold mb-4">
-          Statusi i Kërkesave
-        </h2>
+        <h2 className="text-lg font-semibold mb-4">Statusi i Kërkesave</h2>
 
         <ResponsiveContainer width="100%" height={320}>
           <PieChart>
@@ -178,10 +179,7 @@ console.log("STATUS CHECK proposals:", proposals.map(p => p.status));
               label
             >
               {statusData.map((entry, index) => (
-                <Cell
-                  key={index}
-                  fill={COLORS[index % COLORS.length]}
-                />
+                <Cell key={index} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
 
@@ -191,40 +189,38 @@ console.log("STATUS CHECK proposals:", proposals.map(p => p.status));
         </ResponsiveContainer>
       </div>
       <div className="xl:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-  <h2 className="text-lg font-semibold mb-4">
-    Aktiviteti Mujor
-  </h2>
+        <h2 className="text-lg font-semibold mb-4">Aktiviteti Mujor</h2>
 
-  <ResponsiveContainer width="100%" height={350}>
-    <LineChart data={monthlyData}>
-      <CartesianGrid strokeDasharray="3 3" />
+        <ResponsiveContainer width="100%" height={350}>
+          <LineChart data={monthlyData}>
+            <CartesianGrid strokeDasharray="3 3" />
 
-      <XAxis dataKey="month" />
+            <XAxis dataKey="month" />
 
-      <YAxis />
+            <YAxis />
 
-      <Tooltip />
+            <Tooltip />
 
-      <Legend />
+            <Legend />
 
-      <Line
-        type="monotone"
-        dataKey="permits"
-        stroke="#f59e0b"
-        strokeWidth={3}
-        name="Leje"
-      />
+            <Line
+              type="monotone"
+              dataKey="permits"
+              stroke="#f59e0b"
+              strokeWidth={3}
+              name="Leje"
+            />
 
-      <Line
-        type="monotone"
-        dataKey="events"
-        stroke="#ef4444"
-        strokeWidth={3}
-        name="Evente"
-      />
-    </LineChart>
-  </ResponsiveContainer>
-</div>
+            <Line
+              type="monotone"
+              dataKey="events"
+              stroke="#ef4444"
+              strokeWidth={3}
+              name="Evente"
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   );
 }

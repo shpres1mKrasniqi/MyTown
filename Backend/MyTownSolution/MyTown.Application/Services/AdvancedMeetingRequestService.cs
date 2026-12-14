@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.EntityFrameworkCore;
 using MyTown.Application.DTOs.AdvancedSearch;
 using MyTown.Application.DTOs.MeetingRequests;
@@ -31,7 +31,7 @@ namespace MyTown.Application.Services
                 meetingRequests = meetingRequests.Where(m =>
                     m.Title.Contains(t) || m.Reason.Contains(t));
             }
-       
+
 
             if (query.Status.HasValue)
             {

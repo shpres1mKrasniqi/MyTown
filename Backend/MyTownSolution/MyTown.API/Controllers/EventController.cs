@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using MyTown.API.Hubs;
@@ -87,7 +87,7 @@ namespace MyTown.API.Controllers
             }
             catch (Exception ex) { return BadRequest(ex.Message); }
         }
-        
+
 
         [HttpPut("{id}")]
         [Authorize(Policy = "CanEditEvent")]
@@ -131,10 +131,10 @@ namespace MyTown.API.Controllers
             return string.IsNullOrEmpty(claim) ? null : int.Parse(claim);
         }
         private int? GetStaffId()
-{
-    var claim = User.FindFirst("StaffId")?.Value;
-    return int.TryParse(claim, out int id) ? id : null;
-}
+        {
+            var claim = User.FindFirst("StaffId")?.Value;
+            return int.TryParse(claim, out int id) ? id : null;
+        }
 
         private string GetIpAddress() =>
             HttpContext.Connection.RemoteIpAddress?.ToString() ?? "I panjohur";

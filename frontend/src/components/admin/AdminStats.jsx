@@ -4,7 +4,7 @@ import { departmentService } from "../../services/departmentService";
 import { komunaService } from "../../services/komunaService";
 import { ProposalService } from "../../services/proposalService";
 
-import { Users,Building2, MapPin, FileText } from "lucide-react";
+import { Users, Building2, MapPin, FileText } from "lucide-react";
 
 export default function AdminStats() {
   const [stats, setStats] = useState({
@@ -17,13 +17,12 @@ export default function AdminStats() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [staffRes, deptRes, muniRes, proposalRes] =
-          await Promise.all([
-            staffService.getAll(),
-            departmentService.getAll(),
-            komunaService.getAll(),
-            ProposalService.getAll(),
-          ]);
+        const [staffRes, deptRes, muniRes, proposalRes] = await Promise.all([
+          staffService.getAll(),
+          departmentService.getAll(),
+          komunaService.getAll(),
+          ProposalService.getAll(),
+        ]);
 
         setStats({
           staff: staffRes.data?.length || 0,
@@ -41,7 +40,6 @@ export default function AdminStats() {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
       <PremiumCard
         label="Stafi"
         value={stats.staff}
@@ -69,7 +67,6 @@ export default function AdminStats() {
         icon={<FileText size={22} />}
         color="from-rose-500 to-red-600"
       />
-
     </div>
   );
 }
@@ -88,9 +85,7 @@ function PremiumCard({ label, value, icon, color }) {
           <h3 className="text-2xl font-bold">{value}</h3>
         </div>
 
-        <div className="p-3 bg-white/20 rounded-xl">
-          {icon}
-        </div>
+        <div className="p-3 bg-white/20 rounded-xl">{icon}</div>
       </div>
     </div>
   );

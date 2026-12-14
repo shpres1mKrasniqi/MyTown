@@ -91,8 +91,8 @@ namespace MyTown.Application.Services
             var citizens = await _citizenRepository.GetAll();
 
             return citizens.Select(MapToDto);
-        
-    }
+
+        }
         public async Task<CitizenResponseDto> GetCitizenByIdAsync(int id)
         {
             var citizen = await _citizenRepository.GetById(id);
@@ -112,12 +112,12 @@ namespace MyTown.Application.Services
             var oldValue = $"FirstName: {citizen.User.FirstName}, LastName: {citizen.User.LastName}, Email: {citizen.User.Email}, " +
                            $"Address: {citizen.Address}, Phone: {citizen.PhoneNumber}";
 
-            
+
             citizen.User.FirstName = dto.FirstName;
             citizen.User.LastName = dto.LastName;
             citizen.User.Email = dto.Email;
 
-            
+
             citizen.Update(dto.KomunaId, dto.PhoneNumber, dto.Address);
 
             //citizen.SetUpdated(adminId);

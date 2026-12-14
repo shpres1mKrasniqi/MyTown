@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using MyTown.Application.Authorization;
 using MyTown.Application.DTOs.Authentication;

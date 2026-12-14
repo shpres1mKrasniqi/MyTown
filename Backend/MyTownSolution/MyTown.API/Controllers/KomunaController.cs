@@ -18,14 +18,14 @@ namespace MyTown.API.Controllers
         public KomunaController(IKomunaService komunaService)
         {
             _komunaService = komunaService;
-           
+
         }
 
         [HttpGet]
-       
+
         public async Task<IActionResult> GetAll()
         {
-            
+
 
             try
             {
@@ -41,7 +41,7 @@ namespace MyTown.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
-            
+
 
             try
             {

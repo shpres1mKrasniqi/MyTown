@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Domain.Common;
 using MyTown.Domain.Enums;
@@ -53,7 +53,7 @@ namespace MyTown.Domain.Entities
                 plannedEndDate < plannedStartDate)
                 throw new Exception("Data e përfundimit nuk mund të jetë para datës së fillimit.");
 
-      
+
             Title = title;
             Description = description;
             Budget = budget;
@@ -64,13 +64,13 @@ namespace MyTown.Domain.Entities
             KomunaId = komunaId;
             Status = ProjectProposalStatus.Active;
             IsDeleted = false;
-           
+
         }
 
         public bool IsVotingOpen()
         {
             return DateTime.UtcNow <= VotingDeadline &&
-                   Status == ProjectProposalStatus.Active &&!IsDeleted;
+                   Status == ProjectProposalStatus.Active && !IsDeleted;
         }
 
         public void Update(
@@ -93,7 +93,7 @@ namespace MyTown.Domain.Entities
             TenderWinnerCompany = tenderWinnerCompany;
             VotingDeadline = votingDeadline;
             KomunaId = komunaId;
-           
+
 
             SetUpdated(userId);
         }

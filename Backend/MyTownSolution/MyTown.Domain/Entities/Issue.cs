@@ -1,4 +1,4 @@
-﻿
+
 using MyTown.Domain.Common;
 using MyTown.Domain.Enums;
 

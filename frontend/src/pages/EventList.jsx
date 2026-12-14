@@ -148,7 +148,10 @@ function EventList() {
       <div className="max-w-[470px] mx-auto pt-4 space-y-4">
         <div className="flex items-center justify-between px-3">
           <h1 className="text-lg font-semibold text-slate-900">Eventet</h1>
-          <DataExchangeToolbar entityType="events" onImportSuccess={fetchEvents} />
+          <DataExchangeToolbar
+            entityType="events"
+            onImportSuccess={fetchEvents}
+          />
         </div>
         {events.length === 0 && (
           <p className="text-center text-gray-400 mt-20">

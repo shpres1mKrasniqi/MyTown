@@ -1,4 +1,4 @@
-﻿using MyTown.Domain;
+using MyTown.Domain;
 using MyTown.Domain.Entities;
 
 

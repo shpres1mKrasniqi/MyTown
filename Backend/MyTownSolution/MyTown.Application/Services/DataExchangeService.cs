@@ -37,7 +37,7 @@ namespace MyTown.API.Services
             _unitOfWork = unitOfWork;
         }
 
-        
+
         public async Task<byte[]> ExportToCsvAsync(string entityType)
         {
             var sb = new StringBuilder();
@@ -86,7 +86,7 @@ namespace MyTown.API.Services
             return Encoding.UTF8.GetBytes(sb.ToString());
         }
 
-        
+
         public async Task<byte[]> ExportToExcelAsync(string entityType)
         {
             using var workbook = new XLWorkbook();
@@ -161,7 +161,7 @@ namespace MyTown.API.Services
                 case "meetings":
                     var meetings = (await _meetingRepo.GetMeetingRequestsAsync()).Where(m => !m.IsDeleted).ToList();
                     var wsMeetings = workbook.Worksheets.Add("MeetingRequests");
-                    var meetHeaders = new[] { "Id", "Title", "Reason", "Status", "DateOfMeeting", "CitizenId","KomunaId", "CreatedAt" };
+                    var meetHeaders = new[] { "Id", "Title", "Reason", "Status", "DateOfMeeting", "CitizenId", "KomunaId", "CreatedAt" };
                     for (int c = 0; c < meetHeaders.Length; c++)
                         wsMeetings.Cell(1, c + 1).Value = meetHeaders[c];
                     for (int r = 0; r < meetings.Count; r++)
@@ -207,7 +207,7 @@ namespace MyTown.API.Services
             return ms.ToArray();
         }
 
-        
+
         public async Task<byte[]> ExportToJsonAsync(string entityType)
         {
             object data;
@@ -232,7 +232,7 @@ namespace MyTown.API.Services
                     break;
                 case "construction-permits":
                     var permits = (await _constructionRepo.GetAllConstructionPermitRequests()).Where(c => !c.IsDeleted).ToList();
-                    data = permits.Select(c => new { c.Id, c.Title, c.Description, Status = c.Status.ToString(), c.CitizenId,c.KomunaId, CreatedAt = c.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss") });
+                    data = permits.Select(c => new { c.Id, c.Title, c.Description, Status = c.Status.ToString(), c.CitizenId, c.KomunaId, CreatedAt = c.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss") });
                     break;
                 default:
                     throw new ArgumentException($"Unknown entity type: {entityType}");
@@ -242,7 +242,7 @@ namespace MyTown.API.Services
             return Encoding.UTF8.GetBytes(json);
         }
 
-       
+
         public async Task<ImportResultDto> ImportFromCsvAsync(string entityType, Stream fileStream, int userId, string ipAddress)
         {
             var result = new ImportResultDto();
@@ -285,7 +285,7 @@ namespace MyTown.API.Services
             return result;
         }
 
-       
+
         public async Task<ImportResultDto> ImportFromExcelAsync(string entityType, Stream fileStream, int userId, string ipAddress)
         {
             var result = new ImportResultDto();
@@ -322,7 +322,7 @@ namespace MyTown.API.Services
             return result;
         }
 
-        
+
         public async Task<ImportResultDto> ImportFromJsonAsync(string entityType, Stream fileStream, int userId, string ipAddress)
         {
             var result = new ImportResultDto();
@@ -363,7 +363,7 @@ namespace MyTown.API.Services
             return result;
         }
 
-        
+
         private async Task ImportRow(string entityType, Dictionary<string, string> data, int userId)
         {
             switch (entityType.ToLower())
@@ -407,7 +407,7 @@ namespace MyTown.API.Services
                     var meetDate = DateTime.TryParse(data.GetValueOrDefault("DateOfMeeting", ""), out var md) ? md : DateTime.UtcNow.AddDays(7);
                     var citizenId = int.TryParse(data.GetValueOrDefault("CitizenId", ""), out var cid) ? cid : userId;
                     var mkomunaId = int.Parse(data.GetValueOrDefault("KomunaId", "0"));
-                    var meeting = new MeetingRequest(citizenId,mkomunaId, mTitle, reason, meetDate);
+                    var meeting = new MeetingRequest(citizenId, mkomunaId, mTitle, reason, meetDate);
                     await _meetingRepo.AddMeetingRequestAsync(meeting);
                     break;
 
@@ -425,7 +425,7 @@ namespace MyTown.API.Services
             }
         }
 
-        
+
         private static string CsvEscape(string value)
         {
             if (string.IsNullOrEmpty(value)) return "";

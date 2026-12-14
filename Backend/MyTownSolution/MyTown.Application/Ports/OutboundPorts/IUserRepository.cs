@@ -1,4 +1,4 @@
-﻿using MyTown.Domain.Entities;
+using MyTown.Domain.Entities;
 
 namespace MyTown.Application.Ports.OutboundPorts
 {
@@ -8,7 +8,7 @@ namespace MyTown.Application.Ports.OutboundPorts
 
         Task<User?> GetUserByIdAsync(int userId);
 
-       Task<User?> GetByEmailAsync(string email);
+        Task<User?> GetByEmailAsync(string email);
 
         Task<bool> ExistsByEmailAsync(string email);
 

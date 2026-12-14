@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Application.DTOs.Issues;
 using MyTown.Application.Ports.InboundPorts;
@@ -18,7 +18,7 @@ namespace MyTown.Application.Services
         {
             _issueCategoryRepository = issueCategoryRepository;
             _unitOfWork = unitOfWork;
-            _auditRepository = auditRepository; 
+            _auditRepository = auditRepository;
         }
 
         public async Task<IssueCategoryResponseDto> AddIssueCategoryAsync(CreateIssueCategoryDto createIssueCategoryDto, int adminId, string ipAddress)
@@ -28,9 +28,9 @@ namespace MyTown.Application.Services
                     createIssueCategoryDto.Description,
                     adminId
                 );
-            
+
             await _issueCategoryRepository.AddIssueCategory(issueCategory);
-           
+
 
             var auditi = new AuditLog
             (
@@ -88,7 +88,7 @@ namespace MyTown.Application.Services
             if (category == null)
                 throw new Exception("Kategoria e problemit nuk u gjet.");
 
-      
+
             var oldValue = System.Text.Json.JsonSerializer.Serialize(new
             {
                 category.Title,
@@ -98,7 +98,7 @@ namespace MyTown.Application.Services
 
             category.Update(dto.Title, dto.Description, adminId);
 
-           await _issueCategoryRepository.Update(category);
+            await _issueCategoryRepository.Update(category);
 
 
             var newValue = System.Text.Json.JsonSerializer.Serialize(new
@@ -107,7 +107,7 @@ namespace MyTown.Application.Services
                 category.Description
             });
 
-         
+
             var audit = new AuditLog(
                 adminId,
                 "UPDATE",
@@ -137,7 +137,7 @@ namespace MyTown.Application.Services
                 category.IsDeleted
             });
 
-            category.Delete(adminId); 
+            category.Delete(adminId);
 
             await _issueCategoryRepository.Delete(category);
 

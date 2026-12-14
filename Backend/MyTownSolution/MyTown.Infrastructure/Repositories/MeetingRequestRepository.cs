@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.EntityFrameworkCore;
 using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Domain.Entities;
@@ -25,9 +25,9 @@ namespace MyTown.Infrastructure.Repositories
         {
             return await _context.MeetingRequests.
                 AsNoTracking()
-                .Include(m=>m.Citizen)
+                .Include(m => m.Citizen)
                 .Where(m => !m.IsDeleted)
-                .FirstOrDefaultAsync(m=> m.Id ==id);
+                .FirstOrDefaultAsync(m => m.Id == id);
         }
 
         public async Task<IEnumerable<MeetingRequest>> GetMeetingRequestsAsync()

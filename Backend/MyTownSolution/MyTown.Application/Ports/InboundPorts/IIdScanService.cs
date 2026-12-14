@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.IdScan;
+using MyTown.Application.DTOs.IdScan;
 
 
 namespace MyTown.Application.Ports.InboundPorts

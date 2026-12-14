@@ -51,7 +51,7 @@ const MENU = [
     icon: HandHelping,
     path: "/citizen-dashboard/lista-propozimeve",
   },
-    {
+  {
     key: "add-permits",
     label: "Kërko leje për ndërtim",
     icon: Plus,

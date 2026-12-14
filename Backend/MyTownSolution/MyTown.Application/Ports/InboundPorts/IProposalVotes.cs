@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.ProjectProposals;
+using MyTown.Application.DTOs.ProjectProposals;
 using MyTown.Domain.Enums;
 
 namespace MyTown.Application.Ports.InboundPorts

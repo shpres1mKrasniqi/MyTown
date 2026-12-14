@@ -1,4 +1,4 @@
-﻿namespace MyTown.Application.DTOs.Authentication
+namespace MyTown.Application.DTOs.Authentication
 {
     public class AuthResponse
     {

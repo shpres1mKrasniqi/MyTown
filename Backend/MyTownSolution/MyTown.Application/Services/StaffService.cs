@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.Staff;
+using MyTown.Application.DTOs.Staff;
 using MyTown.Application.DTOs.StaffProfiles;
 using MyTown.Application.Ports.InboundPorts;
 using MyTown.Application.Ports.OutboundPorts;
@@ -44,7 +44,7 @@ namespace MyTown.Application.Services
                 Email = dto.Email,
                 PasswordHash = hashedPassword
             };
-          ;
+            ;
 
             await _userRepo.CreateUserAsync(user);
 
@@ -103,10 +103,10 @@ namespace MyTown.Application.Services
 
             var result = staffs.Select(s => new StaffResponseDto
             {
-               Id = s.Id,
-                FirstName = s.User.FirstName,     
+                Id = s.Id,
+                FirstName = s.User.FirstName,
                 LastName = s.User.LastName,
-                Email = s.User.Email,             
+                Email = s.User.Email,
                 Position = s.Position,
                 DepartmentName = s.Department?.Name ?? "Nuk ka te dhena"
             }).ToList();
@@ -114,19 +114,19 @@ namespace MyTown.Application.Services
             return result;
         }
 
-        public async Task<StaffResponseDto> UpdateAsync(int id,UpdateStaffDto dto, int adminId, string ipAddress)
+        public async Task<StaffResponseDto> UpdateAsync(int id, UpdateStaffDto dto, int adminId, string ipAddress)
         {
-          
+
             var stafi = await _staffRepository.GetByIdAsync(id);
 
             if (stafi == null)
                 throw new Exception("Stafi nuk u gjet!");
 
-     
+
             var oldValue = $"FirstName: {stafi.User.FirstName}, LastName: {stafi.User.LastName}, Email: {stafi.User.Email}, " +
                            $"Position: {stafi.Position}, DateHired: {stafi.DateHired}, DepartmentId: {stafi.DepartmentId}";
 
-    
+
             stafi.User.FirstName = dto.FirstName;
             stafi.User.LastName = dto.LastName;
             stafi.User.Email = dto.Email;
@@ -142,14 +142,14 @@ namespace MyTown.Application.Services
 
             stafi.SetUpdated(adminId);
 
-  
+
             await _unitOfWork.SaveChangesAsync();
 
- 
+
             var newValue = $"FirstName: {stafi.User.FirstName}, LastName: {stafi.User.LastName}, Email: {stafi.User.Email}, " +
                            $"Position: {stafi.Position}, DateHired: {stafi.DateHired}, DepartmentId: {stafi.DepartmentId}";
 
-   
+
             var log = new AuditLog(
                 adminId,
                 "UPDATE",
@@ -163,7 +163,7 @@ namespace MyTown.Application.Services
             await _auditRepository.AddAsync(log);
             await _unitOfWork.SaveChangesAsync();
 
-     
+
             var response = new StaffResponseDto
             {
                 Id = id,
@@ -184,7 +184,7 @@ namespace MyTown.Application.Services
 
             var oldValue = $"Position: {staff.Position}, DateHired: {staff.DateHired}, DepartmentId: {staff.DepartmentId}, IsDeleted: {staff.IsDeleted}";
 
-           
+
             staff.Delete();
 
             await _unitOfWork.SaveChangesAsync();
@@ -205,7 +205,7 @@ namespace MyTown.Application.Services
 
             return new StaffResponseDto
             {
-                Id=staff.Id,
+                Id = staff.Id,
                 FirstName = staff.User.FirstName,
                 LastName = staff.User.LastName,
                 Position = staff.Position,
@@ -225,7 +225,7 @@ namespace MyTown.Application.Services
                 Email = s.User.Email,
                 Position = s.Position,
                 DepartmentName = s.Department?.Name,
-               
+
             };
         }
 

@@ -33,8 +33,6 @@ export default function MenaxhoDepartments() {
     try {
       await departmentService.delete(row.id);
       toast.success("Departamenti u fshi me sukses");
-
-     
     } catch {
       toast.error("Fshirja dështoi!");
     }
@@ -42,26 +40,23 @@ export default function MenaxhoDepartments() {
 
   return (
     <div className="space-y-6">
-
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-  <div>
-    <h1 className="text-2xl font-semibold text-slate-900">
-      Drejtoritë
-    </h1>
-    <p className="text-sm text-slate-500">
-      Menaxho dhe kërko departamentet
-    </p>
-  </div>
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">Drejtoritë</h1>
+          <p className="text-sm text-slate-500">
+            Menaxho dhe kërko departamentet
+          </p>
+        </div>
 
-  <Link
-    to="/AddDepartment"
-    className="flex items-center gap-2 bg-[#010694] hover:bg-[#1a1e8a] text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-all shadow-sm"
-  >
-    <Plus size={18} />
-    Shto Drejtori
-  </Link>
-</div>
+        <Link
+          to="/AddDepartment"
+          className="flex items-center gap-2 bg-[#010694] hover:bg-[#1a1e8a] text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-all shadow-sm"
+        >
+          <Plus size={18} />
+          Shto Drejtori
+        </Link>
+      </div>
 
       {/* ADVANCED SEARCH */}
       <AdvancedSearchContainer

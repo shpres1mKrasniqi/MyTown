@@ -1,4 +1,4 @@
-﻿
+
 
 using Microsoft.EntityFrameworkCore;
 using MyTown.Application.Ports.OutboundPorts;
@@ -19,7 +19,7 @@ namespace MyTown.Infrastructure.Repositories
         public async Task AddProjectProposalAsync(ProjectProposal projectProposal)
         {
             await _context.ProjectProposals.AddAsync(projectProposal);
-                
+
         }
 
         public async Task<IEnumerable<ProjectProposal>> GetAllProposalsAsync()
@@ -27,7 +27,7 @@ namespace MyTown.Infrastructure.Repositories
             return await _context.ProjectProposals
                 .AsNoTracking()
                 .Include(pp => pp.Komuna)
-                .Include(pp=> pp.Files)
+                .Include(pp => pp.Files)
                 .Where(pp => !pp.IsDeleted)
                 .OrderByDescending(pp => pp.CreatedAt)
                 .ToListAsync();
@@ -38,13 +38,13 @@ namespace MyTown.Infrastructure.Repositories
             return await _context.ProjectProposals
                 .AsNoTracking()
                 .Include(pp => pp.Komuna)
-                .Include(pp=>pp.Files)
+                .Include(pp => pp.Files)
                 .FirstOrDefaultAsync(pp => pp.Id == proposalId && !pp.IsDeleted);
         }
 
         public void DeleteProposalAsync(ProjectProposal projectProposal)
         {
-             _context.ProjectProposals.Update(projectProposal);
+            _context.ProjectProposals.Update(projectProposal);
         }
 
         public void UpdateProposalAsync(ProjectProposal projectProposal)

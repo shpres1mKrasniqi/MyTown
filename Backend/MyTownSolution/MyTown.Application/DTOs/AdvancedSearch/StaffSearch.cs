@@ -1,4 +1,4 @@
-﻿
+
 namespace MyTown.Application.DTOs.AdvancedSearch
 {
     public class StaffSearch : BaseSearchQuery

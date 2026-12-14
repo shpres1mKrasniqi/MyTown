@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using MyTown.Application.DTOs.Staff;
 
 public class CreateStaffValidator : AbstractValidator<CreateStaffDto>

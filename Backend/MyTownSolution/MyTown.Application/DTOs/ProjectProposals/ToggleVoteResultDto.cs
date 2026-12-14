@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Application.DTOs.Events;
 using MyTown.Domain.Enums;

@@ -1,4 +1,4 @@
-﻿using MyTown.Domain.Enums;
+using MyTown.Domain.Enums;
 
 namespace MyTown.Application.DTOs.Events
 {
@@ -6,9 +6,9 @@ namespace MyTown.Application.DTOs.Events
     {
         public int EventId { get; set; }
         public int TotalReactions { get; set; }
-        public EventReactionType? MyReaction { get; set; } 
+        public EventReactionType? MyReaction { get; set; }
         public Dictionary<string, int> ReactionCounts { get; set; } = new();
-        
+
     }
 
     public class ToggleReactionDto

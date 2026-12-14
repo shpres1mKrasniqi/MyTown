@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Application.DTOs.Files;
 using MyTown.Domain.Enums;
@@ -7,7 +7,7 @@ namespace MyTown.Application.DTOs.ProjectProposals
 {
     public class ProjectProposalResponseDto
     {
-        public int Id { get; set; } 
+        public int Id { get; set; }
 
         public string Title { get; set; }
 

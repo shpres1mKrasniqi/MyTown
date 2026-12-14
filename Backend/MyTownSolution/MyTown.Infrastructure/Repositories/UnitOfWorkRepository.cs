@@ -1,4 +1,4 @@
-﻿
+
 using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Infrastructure.Persistence.Data;
 

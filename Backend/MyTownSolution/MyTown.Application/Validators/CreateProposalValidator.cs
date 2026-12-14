@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using Microsoft.AspNetCore.Http;
 
 namespace MyTown.Application.DTOs.ProjectProposals

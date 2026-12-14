@@ -16,8 +16,7 @@
     "forgotPassword": "Forgot your password?",
     "register": "Register",
     "errorDefault": "Login failed. Please try again."
-  }
-  , 
+  },
   "createCitizen": {
     "leftTitle": "Register as a Citizen",
     "leftSubtitle": "Create your MyTown account or use the intelligent AI Scan service by uploading a photo of your ID card or passport.",
@@ -47,4 +46,3 @@
     "createError": "Error creating account."
   }
 }
-

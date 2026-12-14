@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Domain.Entities;
 using MyTown.Domain.Enums;
@@ -15,7 +15,7 @@ namespace MyTown.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task AddAsync(Event ev ) => await _context.Events.AddAsync(ev);
+        public async Task AddAsync(Event ev) => await _context.Events.AddAsync(ev);
 
         public async Task<IEnumerable<Event>> GetAllAsync()
         {
@@ -39,7 +39,7 @@ namespace MyTown.Infrastructure.Repositories
 
         public async Task UpdateAsync(Event ev) => _context.Events.Update(ev);
 
-       
+
 
 
     }

@@ -1,4 +1,4 @@
-﻿namespace MyTown.Application.DTOs.Staff
+namespace MyTown.Application.DTOs.Staff
 {
     public class CreateStaffDto
     {
@@ -17,4 +17,4 @@
 
 
     }
-} 
+}

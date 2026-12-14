@@ -2,15 +2,15 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { IssueService } from "../services/IssueServices";
 import { toast } from "react-toastify";
-import { 
-  Search, 
-  Edit2, 
-  Trash2, 
-  RefreshCw, 
-  AlertTriangle, 
+import {
+  Search,
+  Edit2,
+  Trash2,
+  RefreshCw,
+  AlertTriangle,
   Plus,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
 } from "lucide-react";
 import DataExchangeToolbar from "../components/DataExchangeToolbar";
 import SearchWithStatusFilter from "../components/meetings/SearchWithStatusFilter";
@@ -71,12 +71,14 @@ export default function MenaxhoIssues() {
   };
 
   const handleDelete = async (id, title) => {
-    if (!window.confirm(`A jeni i sigurt që dëshironi të fshini "${title}"?`)) return;
+    if (!window.confirm(`A jeni i sigurt që dëshironi të fshini "${title}"?`))
+      return;
     try {
       await IssueService.delete(id);
       toast.success("Ankesa u fshi me sukses.");
-      
-      const newPage = issues.length === 1 && currentPage > 1 ? currentPage - 1 : currentPage;
+
+      const newPage =
+        issues.length === 1 && currentPage > 1 ? currentPage - 1 : currentPage;
       setCurrentPage(newPage);
       fetchIssues(filters, newPage);
     } catch {
@@ -126,16 +128,21 @@ export default function MenaxhoIssues() {
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Ankesat (Issues)</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">
+            Ankesat (Issues)
+          </h1>
           <p className="text-sm text-slate-500">
             Menaxho dhe monitoro të gjitha ankesat në formë tabele.
           </p>
         </div>
-        
+
         <div className="flex items-center gap-3">
-          <DataExchangeToolbar entityType="issues" onImportSuccess={() => fetchIssues(filters, 1)} />
-          
-          <button 
+          <DataExchangeToolbar
+            entityType="issues"
+            onImportSuccess={() => fetchIssues(filters, 1)}
+          />
+
+          <button
             onClick={() => fetchIssues(filters, currentPage)}
             className="p-2.5 text-slate-500 hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 rounded-lg transition-all"
             title="Rifresko"
@@ -159,26 +166,41 @@ export default function MenaxhoIssues() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Titulli</th>
-                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Komuna / Kategoria</th>
-                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Statusi</th>
-                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider text-right">Veprimet</th>
+                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                  Titulli
+                </th>
+                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                  Komuna / Kategoria
+                </th>
+                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                  Statusi
+                </th>
+                <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider text-right">
+                  Veprimet
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {issues.length > 0 ? (
                 issues.map((i) => (
-                  <tr key={i.id} className="hover:bg-slate-50/70 transition-colors group">
+                  <tr
+                    key={i.id}
+                    className="hover:bg-slate-50/70 transition-colors group"
+                  >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className="h-10 w-10 bg-red-50 text-red-600 flex items-center justify-center rounded-lg shadow-sm">
                           <AlertTriangle size={20} />
                         </div>
-                        <span className="font-semibold text-slate-900">{i.title}</span>
+                        <span className="font-semibold text-slate-900">
+                          {i.title}
+                        </span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <p className="text-sm text-slate-900 font-medium">{i.komunaName}</p>
+                      <p className="text-sm text-slate-900 font-medium">
+                        {i.komunaName}
+                      </p>
                       <p className="text-xs text-slate-500">{i.categoryName}</p>
                     </td>
                     <td className="px-6 py-4">
@@ -188,7 +210,7 @@ export default function MenaxhoIssues() {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end items-center gap-2 opacity-100 sm:opacity-100 sm:group-hover:opacity-100 transition-opacity">
-                        <button 
+                        <button
                           onClick={() => handleDelete(i.id, i.title)}
                           className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
                           title="Fshij"
@@ -201,7 +223,10 @@ export default function MenaxhoIssues() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="4" className="px-6 py-12 text-center text-slate-400 text-sm">
+                  <td
+                    colSpan="4"
+                    className="px-6 py-12 text-center text-slate-400 text-sm"
+                  >
                     <div className="flex flex-col items-center justify-center gap-3">
                       <div className="h-12 w-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center">
                         <AlertTriangle size={24} />
@@ -214,7 +239,7 @@ export default function MenaxhoIssues() {
             </tbody>
           </table>
         </div>
-        
+
         {/* FOOTER */}
         <div className="px-6 py-4 bg-slate-50/30 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-slate-500 font-medium text-center sm:text-left">

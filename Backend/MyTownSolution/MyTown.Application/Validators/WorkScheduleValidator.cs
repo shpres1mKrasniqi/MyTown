@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using MyTown.Application.DTOs.WorkSchedule;
 using MyTown.Domain.Enums;
 

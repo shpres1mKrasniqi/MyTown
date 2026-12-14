@@ -5,7 +5,7 @@ namespace MyTown.Domain.Entities
 {
     public class Department : BaseEntity
     {
-       
+
         public string Name { get; private set; }
         public string Description { get; private set; }
         public bool IsActive { get; private set; }
@@ -24,7 +24,7 @@ namespace MyTown.Domain.Entities
             IsActive = true;
             KomunaId = komunaId;
         }
-        public void Update(string name , string description)
+        public void Update(string name, string description)
         {
             Name = name;
             Description = description;

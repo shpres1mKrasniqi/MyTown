@@ -1,4 +1,4 @@
-﻿using MyTown.Domain.Common;
+using MyTown.Domain.Common;
 
 namespace MyTown.Domain.Entities
 {
@@ -74,7 +74,7 @@ namespace MyTown.Domain.Entities
         {
             IsDeleted = true;
             UpdatedAt = DateTime.UtcNow;
-            User.IsActive= false;
+            User.IsActive = false;
         }
 
         public void CompleteOptionalFields(string? nationality, string? placeOfBirth)

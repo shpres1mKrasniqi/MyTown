@@ -1,4 +1,4 @@
-﻿using MyTown.Domain.Common;
+using MyTown.Domain.Common;
 using MyTown.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ namespace MyTown.Domain.Entities
         protected Notifications() { }
 
 
-        public Notifications(int userId,string title, string message, NotificationType type)
+        public Notifications(int userId, string title, string message, NotificationType type)
         {
             UserId = userId;
             Title = title;

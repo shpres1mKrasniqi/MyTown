@@ -25,13 +25,13 @@ namespace MyTown.Application.Services
 
         public async Task<PaginationResponse<IssueResponseDto>> SearchIssuesAsync(IssueSearch issueSearch)
         {
-   
+
             var pageNumber = issueSearch.PageNumber <= 0 ? 1 : issueSearch.PageNumber;
             var pageSize = issueSearch.PageSize <= 0 || issueSearch.PageSize > 50 ? 10 : issueSearch.PageSize;
 
             var issues = _issueRepository.Query();
 
-        
+
             if (issueSearch.MunicipalityId.HasValue)
             {
                 issues = issues.Where(i => i.KomunaId == issueSearch.MunicipalityId);
@@ -52,7 +52,7 @@ namespace MyTown.Application.Services
                 issues = issues.Where(i => i.Status == issueSearch.Status);
             }
 
-            
+
             if (!string.IsNullOrWhiteSpace(issueSearch.SearchTerm))
             {
                 var term = issueSearch.SearchTerm.Trim().ToLower();
@@ -62,10 +62,10 @@ namespace MyTown.Application.Services
                     i.Description.ToLower().Contains(term));
             }
 
-         
+
             var totalCount = await issues.CountAsync();
 
-      
+
             issues = issueSearch.SortBy?.ToLower() switch
             {
                 "date" => issueSearch.SortDescending
@@ -83,7 +83,7 @@ namespace MyTown.Application.Services
                 _ => issues.OrderByDescending(i => i.CreatedAt)
             };
 
-        
+
             var result = await issues
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
@@ -131,7 +131,7 @@ namespace MyTown.Application.Services
             var pageNumber = query.PageNumber <= 0 ? 1 : query.PageNumber;
             var pageSize = query.PageSize <= 0 || query.PageSize > 50 ? 10 : query.PageSize;
 
-                var departments = _departmentRepository.Query();
+            var departments = _departmentRepository.Query();
 
 
             if (query.MunicipalityId.HasValue)
@@ -157,7 +157,7 @@ namespace MyTown.Application.Services
                 "date" => query.SortDescending
                     ? departments.OrderByDescending(d => d.CreatedAt)
                     : departments.OrderBy(d => d.CreatedAt),
-                    
+
 
                 "title" => query.SortDescending
                     ? departments.OrderByDescending(d => d.Name)
@@ -168,12 +168,12 @@ namespace MyTown.Application.Services
             };
 
 
-            var result =  departments
+            var result = departments
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                .Select(d => new DepartmentResponse(
                     d.Id,
-                    d.Name,          
+                    d.Name,
                     d.Description,
                     true,
                     d.KomunaId,
@@ -259,7 +259,7 @@ namespace MyTown.Application.Services
                   KomunaId = c.KomunaId,
                   KomunaName = c.Komuna != null ? c.Komuna.Name : null,
               }).ToList();
-     
+
 
             return new PaginationResponse<CitizenResponseDto>
             {

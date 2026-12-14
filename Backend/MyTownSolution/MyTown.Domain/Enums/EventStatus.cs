@@ -1,4 +1,4 @@
-﻿
+
 namespace MyTown.Domain.Enums
 {
     public enum EventStatus

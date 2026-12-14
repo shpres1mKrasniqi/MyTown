@@ -1,4 +1,4 @@
-﻿
+
 
 using FluentValidation;
 using MyTown.Application.DTOs.Citizens;
@@ -17,7 +17,7 @@ namespace MyTown.Application.Validators
             RuleFor(c => c.LastName)
                 .NotEmpty().WithMessage("Mbiemri eshte i detyrueshem.")
                 .MinimumLength(2).WithMessage("Mbiemri duhet te kete te pakten 2 karaktere.")
-                .MaximumLength(17).WithMessage("Mbiemri duhet te kete maksimumi 17 karaktere.");    
+                .MaximumLength(17).WithMessage("Mbiemri duhet te kete maksimumi 17 karaktere.");
 
             RuleFor(c => c.PersonalNumber)
                 .NotEmpty().WithMessage("Numri personal eshte i detyrueshem.")
@@ -71,13 +71,13 @@ namespace MyTown.Application.Validators
 
         }
 
-                private bool BeFromAllowedDomain(string email)
-                {
-                    if (string.IsNullOrWhiteSpace(email))
-                        return false;
+        private bool BeFromAllowedDomain(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return false;
 
-                    var allowedDomains = new[]
-                    {
+            var allowedDomains = new[]
+            {
                         "gmail.com",
                         "outlook.com",
                         "hotmail.com",
@@ -86,20 +86,20 @@ namespace MyTown.Application.Validators
                         "live.com"
                     };
 
-                    var domain = email.Split('@').Last().ToLower();
+            var domain = email.Split('@').Last().ToLower();
 
-                    return allowedDomains.Contains(domain);
-                }
+            return allowedDomains.Contains(domain);
+        }
 
         private bool BeStrongPassword(string password)
         {
             if (string.IsNullOrWhiteSpace(password))
                 return false;
 
-            return password.Any(char.IsUpper)      
-                && password.Any(char.IsLower)     
-                && password.Any(char.IsDigit)    
-                && password.Any(ch => !char.IsLetterOrDigit(ch)); 
+            return password.Any(char.IsUpper)
+                && password.Any(char.IsLower)
+                && password.Any(char.IsDigit)
+                && password.Any(ch => !char.IsLetterOrDigit(ch));
         }
 
         private bool BeBetween18and65Years(string dateOfBirth)

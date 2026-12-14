@@ -33,7 +33,7 @@ namespace MyTown.Application
         }
 
         public async Task AddConstructionPermitRequestAsync(
-            CreateConstructionPermitRequestDto dto, int citizenId,int komunaId, string ipAddress)
+            CreateConstructionPermitRequestDto dto, int citizenId, int komunaId, string ipAddress)
         {
             if (dto == null)
                 throw new ArgumentNullException(nameof(dto));

@@ -1,4 +1,4 @@
-﻿
+
 
 using Microsoft.EntityFrameworkCore;
 using MyTown.Application.DTOs.AdvancedSearch;
@@ -11,12 +11,12 @@ namespace MyTown.Application.Services
 {
     public class AdvancedStaffSearch : IAdvancedStaffSearch
     {
-    
+
         private readonly IStaffRepository _staffRepository;
 
         public AdvancedStaffSearch(IStaffRepository staffRepository)
         {
-       
+
             _staffRepository = staffRepository;
         }
 
@@ -26,14 +26,14 @@ namespace MyTown.Application.Services
             var pageNumber = query.PageNumber <= 0 ? 1 : query.PageNumber;
             var pageSize = query.PageSize <= 0 || query.PageSize > 50 ? 10 : query.PageSize;
 
-            var stafi =  _staffRepository.Query();
+            var stafi = _staffRepository.Query();
 
             if (!string.IsNullOrWhiteSpace(query.Position))
             {
                 stafi = stafi.Where(s => s.Position.Contains(query.Position));
             }
 
-            if(!string.IsNullOrEmpty(query.FirstName))
+            if (!string.IsNullOrEmpty(query.FirstName))
             {
                 stafi = stafi.Where(s => s.User.FirstName.Contains(query.FirstName));
             }
@@ -48,7 +48,7 @@ namespace MyTown.Application.Services
                 stafi = stafi.Where(s => s.DepartmentId == query.DepartmentId);
             }
 
-            if(!string.IsNullOrWhiteSpace(query.Email))
+            if (!string.IsNullOrWhiteSpace(query.Email))
             {
                 stafi = stafi.Where(s => s.User.Email.Contains(query.Email));
             }

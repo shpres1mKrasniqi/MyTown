@@ -14,11 +14,7 @@ import {
 
 const COLORS = ["#10b981", "#f59e0b", "#ef4444"];
 
-export default function StaffDashboardHome({
-  dbEvents,
-  stats,
-  setActivePage,
-}) {
+export default function StaffDashboardHome({ dbEvents, stats, setActivePage }) {
   // ----------------------------
   // EVENT STATUS CHART
   // ----------------------------
@@ -53,7 +49,6 @@ export default function StaffDashboardHome({
 
   return (
     <div className="space-y-6 w-full">
-
       {/* STATS */}
       <StaffDashboardStats
         stats={stats}
@@ -68,7 +63,6 @@ export default function StaffDashboardHome({
 
       {/* EXTRA CHARTS GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
         {/* EVENT STATUS PIE CHART */}
         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
           <h2 className="text-sm font-semibold mb-4 text-slate-700">
@@ -113,7 +107,6 @@ export default function StaffDashboardHome({
             </ResponsiveContainer>
           </div>
         </div>
-
       </div>
     </div>
   );

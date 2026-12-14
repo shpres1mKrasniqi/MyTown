@@ -54,11 +54,13 @@ export default function EditStaff() {
         const staff = staffRes.data;
         const depts = deptRes.data || [];
 
-        const matchingDept = depts.find(d => d.name === staff.departmentName);
+        const matchingDept = depts.find((d) => d.name === staff.departmentName);
         const deptId = staff.departmentId || matchingDept?.id || "";
 
         const rawDate = staff.dateHired || "";
-        const formattedDate = rawDate.includes("T") ? rawDate.split("T")[0] : rawDate.substring(0, 10);
+        const formattedDate = rawDate.includes("T")
+          ? rawDate.split("T")[0]
+          : rawDate.substring(0, 10);
 
         setForm({
           firstName: staff.firstName || "",

@@ -1,4 +1,4 @@
-﻿
+
 using MyTown.Application.DTOs.Issues;
 
 namespace MyTown.Application.Ports.InboundPorts

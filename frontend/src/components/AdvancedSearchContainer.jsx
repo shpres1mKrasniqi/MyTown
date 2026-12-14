@@ -13,8 +13,10 @@ export default function AdvancedSearchContainer({
   onEdit,
   onDelete,
 }) {
-  const { data, totalCount, filters, setFilters, loading } =
-    useAdvancedSearch(fetchFunction, initialFilters);
+  const { data, totalCount, filters, setFilters, loading } = useAdvancedSearch(
+    fetchFunction,
+    initialFilters,
+  );
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden transition-all">
@@ -26,11 +28,7 @@ export default function AdvancedSearchContainer({
       </div>
 
       <div className="p-6 bg-white border-b border-slate-100">
-        <SearchForm
-          filters={filters}
-          setFilters={setFilters}
-          fields={fields}
-        />
+        <SearchForm filters={filters} setFilters={setFilters} fields={fields} />
       </div>
 
       {loading ? (

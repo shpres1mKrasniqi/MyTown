@@ -4,7 +4,8 @@
 const DEV_DEFAULT_API_URL = "https://localhost:7214";
 
 const configuredUrl = import.meta.env.VITE_API_URL;
-const apiUrl = configuredUrl ?? (import.meta.env.DEV ? DEV_DEFAULT_API_URL : "");
+const apiUrl =
+  configuredUrl ?? (import.meta.env.DEV ? DEV_DEFAULT_API_URL : "");
 
 /** Origin of the backend without a trailing slash ("" means same origin). */
 export const API_URL = apiUrl.replace(/\/+$/, "");

@@ -7,7 +7,7 @@
     "register": "Krijo llogari"
   },
 
-"login": {
+  "login": {
     "title": "Mirë se vini!",
     "subtitle": "Kyquni për të vazhduar",
     "email": "Adresa Email",
@@ -16,8 +16,7 @@
     "forgotPassword": "Keni harruar fjalëkalimin?",
     "register": "Regjistrohu",
     "errorDefault": "Login dështoi. Ju lutem provoni përsëri."
-  }
-, 
+  },
   "createCitizen": {
     "leftTitle": "Regjistrohu si qytetar",
     "leftSubtitle": "Krijoni llogarinë tuaj në MyTown ose përdorni shërbimin inteligjent AI Scan duke ngarkuar një foto të letërnjoftimit/pasaportës.",

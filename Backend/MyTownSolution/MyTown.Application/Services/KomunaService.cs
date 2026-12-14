@@ -41,7 +41,7 @@ namespace MyTown.Application.Services
             await _auditRepository.AddAsync(log);
             await _komunaRepository.SaveChangesAsync();
         }
-        
+
 
         public async Task<IEnumerable<KomunaResponse>> GetAllAsync()
         {
@@ -81,15 +81,15 @@ namespace MyTown.Application.Services
             await _komunaRepository.UpdateAsync(komuna);
             await _komunaRepository.SaveChangesAsync();
 
-          
+
             var newValue = $"Name: {komuna.Name}, Description: {komuna.Description}";
 
-           
+
             var log = new AuditLog(adminId, "UPDATE", "Komuna", komuna.Id, oldValue, newValue, ipAddress);
             await _auditRepository.AddAsync(log);
             await _komunaRepository.SaveChangesAsync();
         }
-        
+
 
         public async Task DeleteAsync(int id, int adminId, string ipAddress)
         {
@@ -117,7 +117,7 @@ namespace MyTown.Application.Services
             await _auditRepository.AddAsync(log);
             await _komunaRepository.SaveChangesAsync();
         }
-        
+
 
         private static KomunaResponse ToResponse(Komuna k) =>
             new(

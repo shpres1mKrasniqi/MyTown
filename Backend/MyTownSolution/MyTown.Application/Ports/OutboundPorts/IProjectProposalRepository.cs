@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Domain.Entities;
 
@@ -14,6 +14,6 @@ namespace MyTown.Application.Ports.OutboundPorts
 
         void UpdateProposalAsync(ProjectProposal projectProposal);
 
-     
+
     }
 }

@@ -49,12 +49,12 @@ namespace MyTown.API.Controllers
             {
                 return BadRequest("KomunaId is required.");
             }
-            await _service.AddConstructionPermitRequestAsync(dto, citizenId.Value,komunaId.Value, ipAddress);
+            await _service.AddConstructionPermitRequestAsync(dto, citizenId.Value, komunaId.Value, ipAddress);
 
             await _hub.Clients.Group("Staff").SendAsync("BuildingPermitCreated", new
             {
                 message = "Kerkesa per leje ndertimore u shtua me sukses.",
-                
+
             });
 
             return Ok("Kërkesa u shtua me sukses.");

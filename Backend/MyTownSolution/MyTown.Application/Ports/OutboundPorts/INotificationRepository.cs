@@ -1,4 +1,4 @@
-﻿using MyTown.Domain.Entities;
+using MyTown.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
