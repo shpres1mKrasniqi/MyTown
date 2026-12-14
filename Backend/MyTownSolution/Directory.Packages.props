@@ -1,0 +1,44 @@
+<Project>
+  <!--
+    Central package management: every package version lives here; .csproj files only name packages.
+    Transitive pinning lets the versions below override vulnerable versions pulled in by other packages.
+    Policy: stay on the .NET 10 LTS servicing line (10.0.x) for Microsoft packages.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Label="ASP.NET Core / EF Core (.NET 10 servicing)">
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup Label="Third-party">
+    <PackageVersion Include="Azure.AI.FormRecognizer" Version="4.1.0" />
+    <PackageVersion Include="BCrypt.Net-Next" Version="4.1.0" />
+    <PackageVersion Include="ClosedXML" Version="0.105.0" />
+    <PackageVersion Include="DotNetEnv" Version="3.1.1" />
+    <PackageVersion Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageVersion Include="MailKit" Version="4.16.0" />
+    <PackageVersion Include="MongoDB.Driver" Version="3.7.1" />
+    <PackageVersion Include="QuestPDF" Version="2026.5.0" />
+    <!-- Kept in step with the IdentityModel version that JwtBearer 10.0.x requires. -->
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.19.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Transitive security pins (not referenced directly)">
+    <!-- MongoDB.Driver 3.7.1 depends on SharpCompress 0.30.1 and Snappier 1.0.0 (known advisories). -->
+    <PackageVersion Include="SharpCompress" Version="0.49.1" />
+    <PackageVersion Include="Snappier" Version="1.3.1" />
+    <!-- MimeKit and Microsoft.Data.SqlClient pull System.Security.Cryptography.Pkcs 10.0.0 / 9.0.4 (GHSA-846f-f764-76mx, GHSA-2fmv-rv2c-59x7). -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+    <!-- Microsoft.IdentityModel 8.19.x pulls Microsoft.Bcl.Cryptography 10.0.2 (GHSA-jhxf-6qff-p2jg). -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+</Project>
