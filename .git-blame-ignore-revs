@@ -1,0 +1,6 @@
+# Commits that only reformat code. git blame skips them:
+#   GitHub applies this file automatically.
+#   Locally, run once: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: apply dotnet format and Prettier across the codebase (Phase 2.8)
+b8b3cc188df79656367b91774f66eb83aeba5e8a

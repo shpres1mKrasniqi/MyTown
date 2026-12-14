@@ -48,7 +48,7 @@ namespace MyTown.Application.Services
             await _unitOfWork.SaveChangesAsync();
 
             var staffMembers = await _staffRepository.GetByKomunaIdAsync(issue.KomunaId);
-            foreach(var staff in staffMembers)
+            foreach (var staff in staffMembers)
             {
                 await _notificationService.CreateNotificationAsync(
                     staff.UserId,
@@ -254,7 +254,7 @@ namespace MyTown.Application.Services
                 issue.IsDeleted
             });
 
-         
+
             issue.Delete(userId);
 
             await _issueRepository.Update(issue);
@@ -281,5 +281,5 @@ namespace MyTown.Application.Services
             await _unitOfWork.SaveChangesAsync();
         }
     }
-    }
+}
 

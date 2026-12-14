@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.Event;
+using MyTown.Application.DTOs.Event;
 using MyTown.Application.DTOs.Files;
 using MyTown.Application.Ports.InboundPorts;
 using MyTown.Application.Ports.OutboundPorts;
@@ -20,7 +20,7 @@ namespace MyTown.Application.Services
         private readonly ICitizenRepository _citizenRepository;
 
         public EventService(
-            IEventRepository eventRepository,  IUnitOfWork unitOfWork, IAuditRepository auditRepository, INotificationService notificationService, IStaffRepository staffRepository,
+            IEventRepository eventRepository, IUnitOfWork unitOfWork, IAuditRepository auditRepository, INotificationService notificationService, IStaffRepository staffRepository,
             IFileService fileService, IFileRepository fileRepository, ICitizenRepository citizenRepository
             )
         {
@@ -35,7 +35,7 @@ namespace MyTown.Application.Services
         }
         public async Task<EventResponseDto> CreateEventAsync(CreateEventDto dto, int staffId, int userId, string ipAddress)
         {
-           
+
             var staff = await _staffRepository.GetByIdAsync(staffId)
                 ?? throw new Exception("Stafi nuk u gjet.");
 
@@ -44,7 +44,7 @@ namespace MyTown.Application.Services
                 dto.Description,
                 dto.EventDate,
                 dto.Location,
-                staff.DepartmentId,  
+                staff.DepartmentId,
                 staffId,
                 userId
             );
@@ -89,7 +89,7 @@ namespace MyTown.Application.Services
             return MapToDto(created!);
         }
 
-      
+
         public async Task<IEnumerable<EventResponseDto>> GetAllEventsAsync(int? citizenId = null)
         {
             var events = await _eventRepository.GetAllAsync();
@@ -110,7 +110,7 @@ namespace MyTown.Application.Services
             ev.Update(dto.Title, dto.Description, dto.EventDate, dto.Location, dto.Status, userId);
             await _eventRepository.UpdateAsync(ev);
 
-            var newValue = $"Title: {ev.Title}, Description: {ev.Description}, EventDate:{ ev.EventDate}, Location: {ev.Location}, Status: {ev.Status}"
+            var newValue = $"Title: {ev.Title}, Description: {ev.Description}, EventDate:{ev.EventDate}, Location: {ev.Location}, Status: {ev.Status}"
             ;
 
             var log = new AuditLog(
@@ -151,7 +151,7 @@ namespace MyTown.Application.Services
             await _auditRepository.AddAsync(log);
             await _unitOfWork.SaveChangesAsync();
         }
-        
+
         private static EventResponseDto MapToDto(Event ev, int? citizenId = null)
         {
             return new EventResponseDto

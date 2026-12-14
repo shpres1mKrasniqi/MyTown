@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.SignalR;
 using MyTown.Application.Ports.InboundPorts;
 using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Domain.Common;
@@ -11,7 +11,7 @@ using MyTown.Domain.Enums;
 
 namespace MyTown.Application.Services
 {
-    public  class NotificationService : INotificationService
+    public class NotificationService : INotificationService
     {
         private readonly INotificationRepository _notificationRepository;
         private readonly IUnitOfWork _unitRepository;
@@ -25,9 +25,9 @@ namespace MyTown.Application.Services
             _notificationSender = notificationSender;
             _auditRepository = auditRepository;
         }
-        public async Task CreateNotificationAsync(int userId,string title, string message, NotificationType type)
+        public async Task CreateNotificationAsync(int userId, string title, string message, NotificationType type)
         {
-            var notification = new Notifications(userId,title, message, type);
+            var notification = new Notifications(userId, title, message, type);
 
             await _notificationRepository.AddAsync(notification);
             await _unitRepository.SaveChangesAsync();
@@ -40,20 +40,20 @@ namespace MyTown.Application.Services
                 createdAt = notification.CreatedAt,
                 isRead = notification.IsRead
             });
-         
+
         }
         public async Task<List<Notifications>> GetByUserIdAsync(int userId)
         {
             return await _notificationRepository.GetByUserIdAsync(userId);
-        
+
         }
         public async Task MarkAsReadAsync(int notificationId)
         {
             var notification = await _notificationRepository.GetByIdAsync(notificationId);
 
-          
+
             if (notification == null)
-            
+
                 throw new Exception("Njoftimi nuk u gjet");
             notification.MarkAsRead();
 
@@ -65,7 +65,7 @@ namespace MyTown.Application.Services
             var notifications = await _notificationRepository.GetByUserIdAsync(userId);
             foreach (var n in notifications)
             {
-                if(!n.IsRead)
+                if (!n.IsRead)
                     n.MarkAsRead();
             }
             await _unitRepository.SaveChangesAsync();

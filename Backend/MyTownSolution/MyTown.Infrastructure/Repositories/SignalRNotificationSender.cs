@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.SignalR;
 using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Domain.Entities;
 using MyTown.Infrastructure.Hubs;

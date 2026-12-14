@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Application.DTOs.AdvancedSearch;
 using MyTown.Application.DTOs.MeetingRequests;
@@ -8,7 +8,7 @@ namespace MyTown.Application.Ports.InboundPorts
 {
     public interface IMeetingRequestService
     {
-        Task AddMeetingRequestAsync(AddMeetingRequestDto dto, int citizenId,int komunaId, string ipAddress);
+        Task AddMeetingRequestAsync(AddMeetingRequestDto dto, int citizenId, int komunaId, string ipAddress);
 
         Task<IEnumerable<MeetingRequestResponseDto>> GetAllMeetingRequestsAsync();
 

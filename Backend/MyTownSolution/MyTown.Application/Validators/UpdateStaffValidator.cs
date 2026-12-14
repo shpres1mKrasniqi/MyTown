@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using MyTown.Application.DTOs.Staff;
 using MyTown.Application.Validators;
 
@@ -20,7 +20,7 @@ namespace MyTown.Application.Validators
                 .NotEmpty().WithMessage("Email është i detyrueshëm.")
                 .EmailAddress().WithMessage("Email duhet të jetë në formatin korrekt.");
 
-        
+
             RuleFor(d => d.Position)
                 .NotEmpty().WithMessage("Pozita është e detyrueshme.")
                 .Length(5, 30).WithMessage("Pozita duhet të ketë 5 deri në 30 karaktere.");

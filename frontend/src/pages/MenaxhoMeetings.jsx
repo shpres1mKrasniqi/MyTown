@@ -79,7 +79,7 @@ export default function MenaxhoMeetings({ isReadonly = false }) {
       await meetingService.updateStatus(id, { status: Number(newStatus) });
       toast.success("Statusi u përditësua me sukses!");
       fetchMeetings(filters, currentPage);
-    } catch (err) {
+    } catch {
       toast.error("Gabim gjatë përditësimit të statusit");
     }
   };

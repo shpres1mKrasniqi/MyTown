@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.Authentication;
+using MyTown.Application.DTOs.Authentication;
 
 namespace MyTown.Application.Ports.InboundPorts
 {

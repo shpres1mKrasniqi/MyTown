@@ -1,4 +1,4 @@
-﻿
+
 using MyTown.Domain.Enums;
 
 namespace MyTown.Application.DTOs.MeetingRequests

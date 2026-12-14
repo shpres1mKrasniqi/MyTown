@@ -1,4 +1,4 @@
-﻿using MyTown.Application.Ports.OutboundPorts;
+using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Domain.Entities;
 using MyTown.Infrastructure.Persistence.Data;
 using Microsoft.EntityFrameworkCore;

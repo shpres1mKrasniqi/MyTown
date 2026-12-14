@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using MyTown.Application.DTOs.Department;
 using MyTown.Application.Validators;
 

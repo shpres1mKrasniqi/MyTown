@@ -1,7 +1,17 @@
 import { useEffect, useState } from "react";
 import { workScheduleService } from "../services/workSchedule";
 import WorkScheduleForm from "../components/workschedule/WorkScheduleForm";
-import { RefreshCw, Plus, Edit2, Trash2, Clock, MapPin, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  RefreshCw,
+  Plus,
+  Edit2,
+  Trash2,
+  Clock,
+  MapPin,
+  Loader2,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { toast } from "react-toastify";
 
 export default function ManageWorkSchedules() {
@@ -27,7 +37,8 @@ export default function ManageWorkSchedules() {
   }, []);
 
   const handleDelete = async (id) => {
-    if (!window.confirm("A jeni i sigurt që dëshironi të fshini këtë orar?")) return;
+    if (!window.confirm("A jeni i sigurt që dëshironi të fshini këtë orar?"))
+      return;
     try {
       await workScheduleService.delete(id);
       toast.success("Orari u fshi me sukses.");
@@ -48,7 +59,12 @@ export default function ManageWorkSchedules() {
   };
 
   const getInitials = (name = "") =>
-    name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
+    name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
 
   const formatDate = (dateStr) =>
     new Date(dateStr).toLocaleDateString("sq-AL", {
@@ -61,8 +77,12 @@ export default function ManageWorkSchedules() {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Menaxho orarin</h1>
-          <p className="text-sm text-slate-500">Shiko dhe menaxho oraret e stafit.</p>
+          <h1 className="text-2xl font-semibold text-slate-900">
+            Menaxho orarin
+          </h1>
+          <p className="text-sm text-slate-500">
+            Shiko dhe menaxho oraret e stafit.
+          </p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -126,7 +146,10 @@ export default function ManageWorkSchedules() {
                 <tbody className="divide-y divide-slate-100">
                   {schedules.length > 0 ? (
                     schedules.map((s, i) => (
-                      <tr key={s.id ?? i} className="hover:bg-slate-50/70 transition-colors group">
+                      <tr
+                        key={s.id ?? i}
+                        className="hover:bg-slate-50/70 transition-colors group"
+                      >
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
                             <div className="h-9 w-9 rounded-full bg-[#eff0ff] text-[#010694] text-xs font-medium flex items-center justify-center flex-shrink-0">
@@ -138,7 +161,9 @@ export default function ManageWorkSchedules() {
                           </div>
                         </td>
                         <td className="px-6 py-4">
-                          <p className="text-sm text-slate-600">{formatDate(s.date)}</p>
+                          <p className="text-sm text-slate-600">
+                            {formatDate(s.date)}
+                          </p>
                         </td>
                         <td className="px-6 py-4">
                           <span className="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1 text-xs text-slate-500">
@@ -174,7 +199,10 @@ export default function ManageWorkSchedules() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="5" className="px-6 py-12 text-center text-slate-400 text-sm">
+                      <td
+                        colSpan="5"
+                        className="px-6 py-12 text-center text-slate-400 text-sm"
+                      >
                         <div className="flex flex-col items-center justify-center gap-3">
                           <div className="h-12 w-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center">
                             <Clock size={24} />

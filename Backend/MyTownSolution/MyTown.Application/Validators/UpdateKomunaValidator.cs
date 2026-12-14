@@ -18,7 +18,7 @@ namespace MyTown.Application.Validators
                 .MinimumLength(10)
                 .WithMessage("Pershkrimi duhet te kete minimumi 10 karaktere.")
                 .MaximumLength(1000).WithMessage("Pershkrimi duhet te kete maksimumi 1000 karaktere.");
-               
+
         }
     }
 }

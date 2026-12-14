@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.Authorization;
@@ -17,9 +17,10 @@ namespace MyTown.API.Controllers
         private readonly IDepartmentService _departmentService;
 
 
-        public DepartmentController(IDepartmentService departmentService) { 
+        public DepartmentController(IDepartmentService departmentService)
+        {
             _departmentService = departmentService;
-            
+
         }
         [HttpGet]
         [Authorize(Policy = Permissions.CanViewDepartments)]
@@ -54,7 +55,7 @@ namespace MyTown.API.Controllers
         [HttpPost]
         [Authorize(Policy = Permissions.CanCreateDepartment)]
         public async Task<IActionResult> Create(CreateDepartment dto)
-        { 
+        {
             var adminId = GetAdminId();
             if (adminId == null) return Unauthorized();
 
@@ -62,8 +63,8 @@ namespace MyTown.API.Controllers
 
             try
             {
-                
-                await _departmentService.CreateAsync(dto, adminId.Value,  ipAddress);
+
+                await _departmentService.CreateAsync(dto, adminId.Value, ipAddress);
                 return StatusCode(201, new { message = "Departmenti u krijua me sukses" });
             }
             catch (Exception ex)
@@ -95,7 +96,7 @@ namespace MyTown.API.Controllers
 
         [HttpDelete("{id}")]
         [Authorize(Policy = Permissions.CanDeleteDepartment)]
-        public async Task<IActionResult> Delete(int id )
+        public async Task<IActionResult> Delete(int id)
         {
             var adminId = GetAdminId();
             if (adminId == null) return Unauthorized();

@@ -1,5 +1,13 @@
 import { useState, useRef } from "react";
-import { Download, Upload, FileSpreadsheet, FileText, FileJson, Loader2, ChevronDown } from "lucide-react";
+import {
+  Download,
+  Upload,
+  FileSpreadsheet,
+  FileText,
+  FileJson,
+  Loader2,
+  ChevronDown,
+} from "lucide-react";
 import { toast } from "react-toastify";
 import { dataExchangeService } from "../services/dataExchangeService";
 
@@ -34,10 +42,14 @@ function DataExchangeToolbar({ entityType, onImportSuccess }) {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-      toast.success(`${entityLabel} u eksportuan në ${format.toUpperCase()} me sukses`);
+      toast.success(
+        `${entityLabel} u eksportuan në ${format.toUpperCase()} me sukses`,
+      );
     } catch (err) {
       console.error(err);
-      toast.error(`Gabim gjatë eksportimit: ${err.response?.data || err.message}`);
+      toast.error(
+        `Gabim gjatë eksportimit: ${err.response?.data || err.message}`,
+      );
     } finally {
       setExporting(null);
     }
@@ -54,28 +66,34 @@ function DataExchangeToolbar({ entityType, onImportSuccess }) {
     else if (ext === "xlsx" || ext === "xls") format = "excel";
     else if (ext === "json") format = "json";
     else {
-      toast.error("Format i pambështetur. Përdorni CSV, Excel (.xlsx) ose JSON.");
+      toast.error(
+        "Format i pambështetur. Përdorni CSV, Excel (.xlsx) ose JSON.",
+      );
       fileInputRef.current.value = "";
       return;
     }
 
     setImporting(true);
     try {
-      const res = await dataExchangeService.importData(entityType, format, file);
+      const res = await dataExchangeService.importData(
+        entityType,
+        format,
+        file,
+      );
       const result = res.data;
       if (result.errorCount > 0) {
         toast.warn(
-          `Importimi përfundoi: ${result.successCount}/${result.totalRows} me sukses, ${result.errorCount} gabime`
+          `Importimi përfundoi: ${result.successCount}/${result.totalRows} me sukses, ${result.errorCount} gabime`,
         );
       } else {
-        toast.success(
-          `${result.successCount} rreshta u importuan me sukses!`
-        );
+        toast.success(`${result.successCount} rreshta u importuan me sukses!`);
       }
       if (onImportSuccess) onImportSuccess();
     } catch (err) {
       console.error(err);
-      toast.error(`Gabim gjatë importimit: ${err.response?.data || err.message}`);
+      toast.error(
+        `Gabim gjatë importimit: ${err.response?.data || err.message}`,
+      );
     } finally {
       setImporting(false);
       if (fileInputRef.current) fileInputRef.current.value = "";

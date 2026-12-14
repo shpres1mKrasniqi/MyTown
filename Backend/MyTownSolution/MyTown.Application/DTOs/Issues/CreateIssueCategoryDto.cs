@@ -1,4 +1,4 @@
-﻿
+
 namespace MyTown.Application.DTOs.Issues
 {
     public class CreateIssueCategoryDto

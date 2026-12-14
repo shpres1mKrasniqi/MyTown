@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.Events;
+using MyTown.Application.DTOs.Events;
 using MyTown.Domain.Enums;
 
 namespace MyTown.Application.Ports.InboundPorts

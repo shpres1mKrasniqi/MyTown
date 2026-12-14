@@ -1,4 +1,4 @@
-﻿
+
 namespace MyTown.Domain.Entities
 {
     public class Role

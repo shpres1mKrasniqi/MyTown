@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.Department;
+using MyTown.Application.DTOs.Department;
 using MyTown.Application.Ports.InboundPorts;
 using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Domain.Common;
@@ -19,7 +19,7 @@ namespace MyTown.Application.Services
         }
         public async Task CreateAsync(CreateDepartment dto, int adminId, string ipAddress)
         {
-            if(await _departmentRepository.ExistsByNameAsync(dto.Name, dto.KomunaId))
+            if (await _departmentRepository.ExistsByNameAsync(dto.Name, dto.KomunaId))
             {
                 throw new Exception($"Department me kete emer '{dto.Name}' tashme ekziston ne kete komune.");
             }
@@ -35,7 +35,7 @@ namespace MyTown.Application.Services
                 "CREATE",
                 "Department",
                 dep.Id,
-                null, 
+                null,
                 $"U krijua departamenti: {dep.Name}",
                 ipAddress
             );
@@ -49,11 +49,11 @@ namespace MyTown.Application.Services
         public async Task UpdateAsync(int id, UpdateDepartment dto, int userId, string ipAddress)
         {
             var dep = await _departmentRepository.GetByIdAsync(id);
-            if(dep == null)
+            if (dep == null)
             {
                 throw new Exception($"Department me id '{id}' nuk u gjet.");
             }
-            if(dep.Name != dto.Name && dep.KomunaId == dep.KomunaId && await _departmentRepository.ExistsByNameAsync(dto.Name, dep.KomunaId))
+            if (dep.Name != dto.Name && dep.KomunaId == dep.KomunaId && await _departmentRepository.ExistsByNameAsync(dto.Name, dep.KomunaId))
             {
                 throw new Exception($"Department me kete emer '{dto.Name}' tashme ekziston ne kete komune.");
             }
@@ -72,10 +72,10 @@ namespace MyTown.Application.Services
             await _departmentRepository.UpdateAsync(dep);
             await _departmentRepository.SaveChangesAsync();
 
-           
+
             var newValue = $"Name: {dep.Name}, Description: {dep.Description}";
 
-          
+
             var log = new AuditLog(
                 userId,
                 "UPDATE",
@@ -89,22 +89,22 @@ namespace MyTown.Application.Services
             await _auditRepository.AddAsync(log);
             await _departmentRepository.SaveChangesAsync();
         }
-        public async Task DeleteAsync(int id,int adminId, string ipAddress)
+        public async Task DeleteAsync(int id, int adminId, string ipAddress)
         {
             var dep = await _departmentRepository.GetByIdAsync(id);
-            if(dep == null)
+            if (dep == null)
             {
                 throw new Exception($"Department me id '{id}' nuk u gjet.");
             }
             var oldValue = $"Name: {dep.Name}, IsActive: {dep.IsActive}";
 
             dep.Deactivate();
-            dep.SetUpdated(adminId); 
+            dep.SetUpdated(adminId);
 
             await _departmentRepository.UpdateAsync(dep);
             await _departmentRepository.SaveChangesAsync();
 
-            
+
             var newValue = $"Name: {dep.Name}, IsActive: {dep.IsActive}";
 
             var log = new AuditLog(
@@ -140,7 +140,7 @@ namespace MyTown.Application.Services
         public async Task<DepartmentResponse> GetByIdAsync(int id)
         {
             var dep = await _departmentRepository.GetByIdAsync(id);
-            if(dep == null)
+            if (dep == null)
             {
                 throw new Exception("Departmenti me id: '{id}' nuk u gjet.");
             }

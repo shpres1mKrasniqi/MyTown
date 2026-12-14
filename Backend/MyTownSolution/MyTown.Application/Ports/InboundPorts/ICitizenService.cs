@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.Citizens;
+using MyTown.Application.DTOs.Citizens;
 
 namespace MyTown.Application.Ports.InboundPorts
 {

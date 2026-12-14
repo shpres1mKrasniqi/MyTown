@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.SignalR;
 
 namespace MyTown.API.Hubs.Problems
 {
     public class EventHub : Hub
     {
-        
+
         public async Task JoinKomunaGroup(string komunaId)
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, $"komuna-{komunaId}");

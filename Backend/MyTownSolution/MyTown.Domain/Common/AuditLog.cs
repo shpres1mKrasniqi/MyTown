@@ -1,4 +1,4 @@
-﻿namespace MyTown.Domain.Common
+namespace MyTown.Domain.Common
 {
     public class AuditLog
     {

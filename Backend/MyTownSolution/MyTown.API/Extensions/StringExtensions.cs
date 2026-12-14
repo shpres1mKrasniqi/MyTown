@@ -1,4 +1,4 @@
-﻿namespace MyTown.API.Extensions
+namespace MyTown.API.Extensions
 {
     public static class StringExtensions
     {

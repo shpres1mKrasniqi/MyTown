@@ -1,12 +1,12 @@
-﻿
+
 
 using FluentValidation;
 using MyTown.Application.DTOs.WorkSchedule;
 
 namespace MyTown.Application.Validators
 {
-    public class UpdateWorkScheduleValidator : AbstractValidator<UpdateWorkScheduleDto> 
-    {   
+    public class UpdateWorkScheduleValidator : AbstractValidator<UpdateWorkScheduleDto>
+    {
 
         public UpdateWorkScheduleValidator()
         {

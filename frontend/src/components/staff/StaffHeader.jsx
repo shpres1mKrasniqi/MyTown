@@ -69,9 +69,7 @@ export default function StaffHeader({
                         !notif.isRead ? "bg-blue-50/40" : ""
                       }`}
                     >
-                      <p className="text-xs text-gray-800">
-                        {notif.message}
-                      </p>
+                      <p className="text-xs text-gray-800">{notif.message}</p>
 
                       <span className="text-[9px] text-gray-400">
                         {notif.createdAt
@@ -80,7 +78,7 @@ export default function StaffHeader({
                               {
                                 hour: "2-digit",
                                 minute: "2-digit",
-                              }
+                              },
                             )
                           : "Tani"}
                       </span>

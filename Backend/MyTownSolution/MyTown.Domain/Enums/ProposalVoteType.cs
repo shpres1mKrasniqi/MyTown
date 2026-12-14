@@ -1,4 +1,4 @@
-﻿namespace MyTown.Domain.Enums
+namespace MyTown.Domain.Enums
 {
     public enum ProposalVoteType
     {

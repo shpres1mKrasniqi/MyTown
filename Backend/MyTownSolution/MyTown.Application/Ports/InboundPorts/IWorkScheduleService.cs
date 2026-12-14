@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.WorkSchedule;
+using MyTown.Application.DTOs.WorkSchedule;
 
 namespace MyTown.Application.Ports.InboundPorts
 {

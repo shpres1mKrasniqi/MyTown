@@ -1,4 +1,4 @@
-﻿using Azure;
+using Azure;
 using Azure.AI.FormRecognizer.DocumentAnalysis;
 using Microsoft.Extensions.Logging;
 using MyTown.Application.DTOs.IdScan;

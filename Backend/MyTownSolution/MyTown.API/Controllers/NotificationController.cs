@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.Ports.InboundPorts;
 using System.Security.Claims;
@@ -26,15 +26,15 @@ namespace MyTown.API.Controllers
             }
             catch (Exception e)
             {
-                return BadRequest(new {e.Message });
+                return BadRequest(new { e.Message });
             }
-           
+
         }
         [HttpPut("{id}/read")]
         public async Task<IActionResult> MarkAsRead(int id)
         {
             await _notificationService.MarkAsReadAsync(id);
-            return Ok(new {message = "Njoftimi u shënua si i lexuar" });
+            return Ok(new { message = "Njoftimi u shënua si i lexuar" });
         }
         [HttpPut("read-all")]
         public async Task<IActionResult> MarkAllAsRead()
@@ -49,12 +49,12 @@ namespace MyTown.API.Controllers
             }
             catch (Exception e)
             {
-                return BadRequest(new { e.Message});
+                return BadRequest(new { e.Message });
             }
-           
+
         }
 
-   
+
         private int GetUserId()
         {
             var claim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

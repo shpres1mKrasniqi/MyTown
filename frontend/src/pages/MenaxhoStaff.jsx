@@ -29,7 +29,9 @@ export default function MenaxhoStaff() {
   }, []);
 
   const handleDelete = async (id, name) => {
-    if (!window.confirm(`A jeni i sigurt që dëshironi të fshini staf "${name}"?`))
+    if (
+      !window.confirm(`A jeni i sigurt që dëshironi të fshini staf "${name}"?`)
+    )
       return;
 
     try {
@@ -45,7 +47,6 @@ export default function MenaxhoStaff() {
 
   return (
     <div className="space-y-6">
-
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -74,48 +75,48 @@ export default function MenaxhoStaff() {
       </div>
 
       {/* ADVANCED SEARCH */}
-     <AdvancedSearchContainer
-  key={refreshKey}
-  title="Stafi"
-  fetchFunction={advancedSearchService.searchStaff}
-  initialFilters={{
-    pageNumber: 1,
-    pageSize: 10,
-    firstName: "",
-    lastName: "",
-    email: "",
-    position: "",
-    departmentId: "",
-  }}
-  fields={[
-    {
-      name: "firstName",
-      placeholder: "Emri",
-    },
-    {
-      name: "lastName",
-      placeholder: "Mbiemri",
-    },
-    {
-      name: "departmentId",
-      type: "select",
-      placeholder: "Të gjitha departamentet",
-      options: departments.map((d) => ({
-        value: d.id,
-        label: d.name,
-      })),
-    },
-  ]}
-  columns={[
-    { key: "firstName", label: "Emri" },
-    { key: "lastName", label: "Mbiemri" },
-    { key: "email", label: "Email" },
-    { key: "position", label: "Pozita" },
-    { key: "departmentName", label: "Departamenti" },
-  ]}
-  onDelete={(row) => handleDelete(row.id, row.firstName)}
-  onEdit={(row) => navigate(`/edit-staff/${row.id}`)}
-/>
+      <AdvancedSearchContainer
+        key={refreshKey}
+        title="Stafi"
+        fetchFunction={advancedSearchService.searchStaff}
+        initialFilters={{
+          pageNumber: 1,
+          pageSize: 10,
+          firstName: "",
+          lastName: "",
+          email: "",
+          position: "",
+          departmentId: "",
+        }}
+        fields={[
+          {
+            name: "firstName",
+            placeholder: "Emri",
+          },
+          {
+            name: "lastName",
+            placeholder: "Mbiemri",
+          },
+          {
+            name: "departmentId",
+            type: "select",
+            placeholder: "Të gjitha departamentet",
+            options: departments.map((d) => ({
+              value: d.id,
+              label: d.name,
+            })),
+          },
+        ]}
+        columns={[
+          { key: "firstName", label: "Emri" },
+          { key: "lastName", label: "Mbiemri" },
+          { key: "email", label: "Email" },
+          { key: "position", label: "Pozita" },
+          { key: "departmentName", label: "Departamenti" },
+        ]}
+        onDelete={(row) => handleDelete(row.id, row.firstName)}
+        onEdit={(row) => navigate(`/edit-staff/${row.id}`)}
+      />
     </div>
   );
 }

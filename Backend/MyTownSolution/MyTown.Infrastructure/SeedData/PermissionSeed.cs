@@ -157,7 +157,7 @@ namespace MyTown.Infrastructure.SeedData
                 }
 
                 await context.SaveChangesAsync();
-        
+
             }
             var staffRole = await context.Roles.FirstOrDefaultAsync(r => r.Name == "Staff");
 
@@ -200,5 +200,5 @@ namespace MyTown.Infrastructure.SeedData
             }
         }
     }
-    
+
 }

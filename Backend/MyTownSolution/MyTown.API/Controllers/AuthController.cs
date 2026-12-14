@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.DTOs.Authentication;
@@ -20,7 +20,7 @@ namespace MyTown.API.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody]RegisterRequest request)
+        public async Task<IActionResult> Register([FromBody] RegisterRequest request)
         {
             try
             {
@@ -148,7 +148,7 @@ namespace MyTown.API.Controllers
                 HttpOnly = true,
                 Secure = true,
                 SameSite = SameSiteMode.None,
-                Expires = DateTime.UtcNow.AddDays(-1) 
+                Expires = DateTime.UtcNow.AddDays(-1)
             };
 
             Response.Cookies.Append("accessToken", "", cookieOptions);

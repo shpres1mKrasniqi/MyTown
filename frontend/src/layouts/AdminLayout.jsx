@@ -1,6 +1,4 @@
 import { useNavigate, useLocation, Outlet } from "react-router-dom";
-import Cookies from "js-cookie";
-import { logout } from "../services/authService";
 import LogoutButton from "../components/LogoutButton";
 import {
   LayoutDashboard,
@@ -25,16 +23,6 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
-    Cookies.remove("accessToken");
-    navigate("/login", { replace: true });
-  };
-
   const getActiveView = () => {
     const path = location.pathname.toLowerCase();
     if (path.includes("komuna")) return "komunat";

@@ -25,9 +25,7 @@ function StatCard({ title, value, icon, color, onClick, subtitle }) {
 
           <h3 className="text-3xl font-extrabold mt-1">{value}</h3>
 
-          {subtitle && (
-            <p className="text-xs opacity-70 mt-1">{subtitle}</p>
-          )}
+          {subtitle && <p className="text-xs opacity-70 mt-1">{subtitle}</p>}
         </div>
 
         <div className="p-3 bg-white/20 rounded-xl backdrop-blur-md">
@@ -45,7 +43,6 @@ export default function StaffDashboardStats({
 }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
       <StatCard
         title="Evente Gjithsej"
         value={eventsCount}
@@ -81,7 +78,6 @@ export default function StaffDashboardStats({
         color="from-purple-500 to-fuchsia-600"
         onClick={() => setActivePage("proposals")}
       />
-
     </div>
   );
 }

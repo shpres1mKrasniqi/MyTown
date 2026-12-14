@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import * as signalR from "@microsoft/signalr";
 import { MapPin } from "lucide-react";
 import DataExchangeToolbar from "../components/DataExchangeToolbar";
+import { hubUrl } from "../config/api";
 function ImageCarousel({ files }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -106,7 +107,7 @@ function EventList() {
     fetchEvents();
 
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl("https://localhost:7214/hubs/events")
+      .withUrl(hubUrl("events"))
       .withAutomaticReconnect()
       .build();
 
@@ -147,7 +148,10 @@ function EventList() {
       <div className="max-w-[470px] mx-auto pt-4 space-y-4">
         <div className="flex items-center justify-between px-3">
           <h1 className="text-lg font-semibold text-slate-900">Eventet</h1>
-          <DataExchangeToolbar entityType="events" onImportSuccess={fetchEvents} />
+          <DataExchangeToolbar
+            entityType="events"
+            onImportSuccess={fetchEvents}
+          />
         </div>
         {events.length === 0 && (
           <p className="text-center text-gray-400 mt-20">

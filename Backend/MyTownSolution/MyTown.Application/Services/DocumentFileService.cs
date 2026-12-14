@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
+using MyTown.Application.Settings;
 
 namespace MyTown.Application
 {
@@ -21,9 +22,9 @@ namespace MyTown.Application
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         };
 
-        public DocumentFileService(IConfiguration config)
+        public DocumentFileService(IOptions<FileStorageSettings> fileStorageSettings)
         {
-            _basePath = config["FileStorage:BasePath"] ?? "uploads";
+            _basePath = fileStorageSettings.Value.BasePath;
         }
 
         public async Task<(string filePath, string fileName, long fileSize)> SaveFileAsync(IFormFile file)

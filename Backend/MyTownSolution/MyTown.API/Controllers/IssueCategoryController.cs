@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.Authorization;
 using MyTown.Application.DTOs.Issues;
@@ -18,7 +18,7 @@ namespace MyTown.API.Controllers
             _issueCategoryService = issueCategoryService;
         }
 
-     
+
         [HttpPost]
         [Authorize(Policy = Permissions.CanCreateIssueCategory)]
         public async Task<IActionResult> CreateIssueCategory([FromBody] CreateIssueCategoryDto dto)

@@ -1,4 +1,4 @@
-﻿
+
 
 using Microsoft.EntityFrameworkCore;
 using MyTown.Application.Ports.OutboundPorts;
@@ -18,13 +18,13 @@ namespace MyTown.Infrastructure.Repositories
 
         public async Task AddIssueCategory(IssueCategory issueCategory)
         {
-           await  _context.IssueCategories.AddAsync(issueCategory);
+            await _context.IssueCategories.AddAsync(issueCategory);
 
         }
 
         public async Task<IEnumerable<IssueCategory>> GetAllIssueCategoriesAsync()
         {
-            return await _context.IssueCategories.Where(ic => ic.IsDeleted == false).ToListAsync();  
+            return await _context.IssueCategories.Where(ic => ic.IsDeleted == false).ToListAsync();
         }
 
         public async Task<IssueCategory?> GetIssueCategoryByIdAsync(int id)

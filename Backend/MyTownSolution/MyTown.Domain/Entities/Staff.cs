@@ -1,10 +1,10 @@
-﻿using MyTown.Domain.Common;
+using MyTown.Domain.Common;
 
 namespace MyTown.Domain.Entities
 {
     public class StaffProfile : BaseEntity
     {
-       
+
         public int UserId { get; private set; }
 
         public User User { get; private set; } = null!;
@@ -34,7 +34,7 @@ namespace MyTown.Domain.Entities
             Position = position;
             DateHired = dateHired;
             DepartmentId = departmentId;
-          
+
         }
 
         public void Delete()

@@ -4,15 +4,13 @@ import { Calendar, Info, Check, X, Edit2, Trash2 } from "lucide-react";
 export default function DataTable({
   columns = [],
   data = [],
-  onStatusUpdate,
   onEdit,
   onDelete,
 }) {
-  
   // Badges me stil premium minimalist
   const renderStatusBadge = (status) => {
     const s = String(status).toLowerCase();
-    
+
     if (s === "1" || s === "approved" || s === "pranduar") {
       return (
         <span className="inline-flex items-center px-3 py-1 text-xs font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm">
@@ -53,20 +51,16 @@ export default function DataTable({
     }
   };
 
-  const handleAction = async (id, newStatus) => {
-    if (onStatusUpdate) {
-      onStatusUpdate(id, newStatus);
-    } else {
-      console.log(`U kërkua ndryshimi i statusit për id: ${id} në ${newStatus}`);
-    }
-  };
-
   if (!Array.isArray(data) || data.length === 0) {
     return (
       <div className="px-6 py-16 text-center text-slate-400 flex flex-col items-center gap-3 bg-white rounded-xl">
         <Info size={32} className="text-blue-500" />
-        <p className="font-semibold text-base text-slate-700">Nuk u gjet asnjë rezultat.</p>
-        <p className="text-xs text-slate-400">Provo të ndryshosh filtrat e kërkimit më lart.</p>
+        <p className="font-semibold text-base text-slate-700">
+          Nuk u gjet asnjë rezultat.
+        </p>
+        <p className="text-xs text-slate-400">
+          Provo të ndryshosh filtrat e kërkimit më lart.
+        </p>
       </div>
     );
   }
@@ -82,25 +76,25 @@ export default function DataTable({
               </th>
             ))}
             {(onEdit || onDelete) && (
-  <th className="px-6 py-4.5 text-right">
-    Veprimet
-  </th>
-)}
-           
+              <th className="px-6 py-4.5 text-right">Veprimet</th>
+            )}
           </tr>
         </thead>
-        
+
         <tbody className="divide-y divide-slate-100 text-sm">
           {data.map((row, index) => (
-            <tr 
-              key={row.id || index} 
+            <tr
+              key={row.id || index}
               className="hover:bg-blue-50/40 even:bg-slate-50/30 transition-colors duration-150 group"
             >
               {columns.map((col) => {
                 const cellValue = row[col.key];
 
                 return (
-                  <td key={col.key} className="px-6 py-4.5 text-slate-700 max-w-[300px] truncate align-middle">
+                  <td
+                    key={col.key}
+                    className="px-6 py-4.5 text-slate-700 max-w-[300px] truncate align-middle"
+                  >
                     {col.key === "status" ? (
                       renderStatusBadge(cellValue)
                     ) : col.key === "dateOfMeeting" || col.key === "date" ? (
@@ -113,37 +107,36 @@ export default function DataTable({
                         {cellValue}
                       </span>
                     ) : (
-                      <span className="font-medium text-slate-600">{cellValue || "-"}</span>
+                      <span className="font-medium text-slate-600">
+                        {cellValue || "-"}
+                      </span>
                     )}
                   </td>
                 );
               })}
-{(onEdit || onDelete) && (
-  <td className="px-6 py-4.5">
-    <div className="flex justify-end gap-2">
+              {(onEdit || onDelete) && (
+                <td className="px-6 py-4.5">
+                  <div className="flex justify-end gap-2">
+                    {onEdit && (
+                      <button
+                        onClick={() => onEdit(row)}
+                        className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
+                      >
+                        <Edit2 size={16} />
+                      </button>
+                    )}
 
-      {onEdit && (
-        <button
-          onClick={() => onEdit(row)}
-          className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
-        >
-          <Edit2 size={16} />
-        </button>
-      )}
-
-      {onDelete && (
-        <button
-          onClick={() => onDelete(row)}
-          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
-        >
-          <Trash2 size={16} />
-        </button>
-      )}
-
-    </div>
-  </td>
-)}
-              
+                    {onDelete && (
+                      <button
+                        onClick={() => onDelete(row)}
+                        className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    )}
+                  </div>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

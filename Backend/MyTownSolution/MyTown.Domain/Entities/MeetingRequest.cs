@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Domain.Common;
 using MyTown.Domain.Enums;
@@ -26,7 +26,7 @@ namespace MyTown.Domain.Entities
         private MeetingRequest() { }
 
 
-        public MeetingRequest(int citizenId,int komunaId, string title, string reason, DateTime dateOfMeeting)
+        public MeetingRequest(int citizenId, int komunaId, string title, string reason, DateTime dateOfMeeting)
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Titulli është i nevojshëm");

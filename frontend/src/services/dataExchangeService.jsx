@@ -10,13 +10,9 @@ export const dataExchangeService = {
   importData: (entityType, format, file) => {
     const formData = new FormData();
     formData.append("file", file);
-    return api.post(
-      `/DataExchange/import/${entityType}/${format}`,
-      formData,
-      {
-        headers: { "Content-Type": "multipart/form-data" },
-        withCredentials: true,
-      }
-    );
+    return api.post(`/DataExchange/import/${entityType}/${format}`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+      withCredentials: true,
+    });
   },
 };

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using MyTown.Domain.Entities;
 
@@ -10,7 +10,7 @@ namespace MyTown.Infrastructure.Persistence.Configurations
         {
             builder.HasIndex(c => c.PersonalNumber)
                    .IsUnique()
-                   .HasFilter("[IsDeleted] = 0"); 
+                   .HasFilter("[IsDeleted] = 0");
         }
     }
 }

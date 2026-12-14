@@ -9,19 +9,15 @@ export const useIssuesStore = create((set) => ({
     try {
       const res = await IssueService.getAll();
       set({ issues: res.data });
-    } catch (err) {
+    } catch {
       set({ error: "Gabim gjatë marrjes së issues" });
     }
   },
 
   deleteIssue: async (id) => {
-    try {
-      await IssueService.delete(id);
-      set((state) => ({
-        issues: state.issues.filter((i) => i.id !== id),
-      }));
-    } catch (err) {
-      throw err;
-    }
+    await IssueService.delete(id);
+    set((state) => ({
+      issues: state.issues.filter((i) => i.id !== id),
+    }));
   },
 }));

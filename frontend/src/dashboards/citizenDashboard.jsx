@@ -8,12 +8,7 @@ import { meetingService } from "../services/meetingService";
 import { constructionPermitsService } from "../services/constructionPermitsService";
 import { IssueService } from "../services/IssueServices";
 import CitizenChart from "../components/citizen/CitizenChart";
-import {
-  Building2,
-  ListChecks,
-  Clock,
-  CheckCircle2,
-} from "lucide-react"
+import { Building2, ListChecks, Clock, CheckCircle2 } from "lucide-react";
 
 function StatCard({ label, value, icon, color }) {
   return (
@@ -28,9 +23,7 @@ function StatCard({ label, value, icon, color }) {
 
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs uppercase tracking-wider opacity-80">
-            {label}
-          </p>
+          <p className="text-xs uppercase tracking-wider opacity-80">{label}</p>
           <h3 className="text-3xl font-bold mt-1">{value}</h3>
         </div>
 
@@ -40,15 +33,13 @@ function StatCard({ label, value, icon, color }) {
       </div>
     </div>
   );
-};
-
+}
 
 export default function CitizenDashboard() {
   const [deptCount, setDeptCount] = useState(0);
   const navigate = useNavigate();
 
-  const { notifications, unreadCount, markAsRead, markAllAsRead } =
-    useCitizenNotifications();
+  useCitizenNotifications();
 
   const [stats, setStats] = useState({
     requests: 0,
@@ -56,14 +47,12 @@ export default function CitizenDashboard() {
     completed: 0,
   });
 
- 
   const normalize = (res) =>
     res?.data?.items ||
     res?.data?.data ||
     res?.data?.$values ||
     res?.data ||
     [];
-
 
   useEffect(() => {
     const fetchDepartments = async () => {
@@ -73,7 +62,6 @@ export default function CitizenDashboard() {
 
     fetchDepartments();
   }, []);
-
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -91,27 +79,29 @@ export default function CitizenDashboard() {
         const permits = normalize(permitsRes);
         const issues = normalize(issuesRes);
 
-        
         const totalRequests =
-          proposals.length +
-          meetings.length +
-          permits.length +
-          issues.length;
+          proposals.length + meetings.length + permits.length + issues.length;
 
-       
-        const pending =
-          [...proposals, ...meetings, ...permits, ...issues].filter(
-            (x) => Number(x.status) === 0 || x.status === "Pending"
-          ).length;
+        const pending = [
+          ...proposals,
+          ...meetings,
+          ...permits,
+          ...issues,
+        ].filter(
+          (x) => Number(x.status) === 0 || x.status === "Pending",
+        ).length;
 
-       
-        const completed =
-          [...proposals, ...meetings, ...permits, ...issues].filter(
-            (x) =>
-              Number(x.status) === 1 ||
-              x.status === "Approved" ||
-              x.status === "Accepted"
-          ).length;
+        const completed = [
+          ...proposals,
+          ...meetings,
+          ...permits,
+          ...issues,
+        ].filter(
+          (x) =>
+            Number(x.status) === 1 ||
+            x.status === "Approved" ||
+            x.status === "Accepted",
+        ).length;
 
         setStats({
           requests: totalRequests,
@@ -150,34 +140,34 @@ export default function CitizenDashboard() {
 
       {/* STATS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-  <StatCard
-    label="Drejtoritë"
-    value={deptCount}
-    icon={<Building2 size={20} />}
-    color="from-indigo-500 to-indigo-700"
-  />
+        <StatCard
+          label="Drejtoritë"
+          value={deptCount}
+          icon={<Building2 size={20} />}
+          color="from-indigo-500 to-indigo-700"
+        />
 
-  <StatCard
-    label="Kërkesat e mia"
-    value={stats.requests}
-    icon={<ListChecks size={20} />}
-    color="from-emerald-500 to-emerald-700"
-  />
+        <StatCard
+          label="Kërkesat e mia"
+          value={stats.requests}
+          icon={<ListChecks size={20} />}
+          color="from-emerald-500 to-emerald-700"
+        />
 
-  <StatCard
-    label="Në pritje"
-    value={stats.pending}
-    icon={<Clock size={20} />}
-    color="from-amber-500 to-orange-500"
-  />
+        <StatCard
+          label="Në pritje"
+          value={stats.pending}
+          icon={<Clock size={20} />}
+          color="from-amber-500 to-orange-500"
+        />
 
-  <StatCard
-    label="Të përfunduara"
-    value={stats.completed}
-    icon={<CheckCircle2 size={20} />}
-    color="from-rose-500 to-red-600"
-  />
-</div>
+        <StatCard
+          label="Të përfunduara"
+          value={stats.completed}
+          icon={<CheckCircle2 size={20} />}
+          color="from-rose-500 to-red-600"
+        />
+      </div>
       {/* CHARTS */}
       <CitizenChart />
     </div>

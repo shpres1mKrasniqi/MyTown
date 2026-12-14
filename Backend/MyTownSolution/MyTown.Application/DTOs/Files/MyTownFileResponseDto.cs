@@ -1,4 +1,4 @@
-﻿namespace MyTown.Application.DTOs.Files
+namespace MyTown.Application.DTOs.Files
 {
     public class MyTownFileResponseDto
     {
@@ -10,7 +10,7 @@
 
         public string FileName { get; set; }
 
-        public string FileUrl { get; set; } 
+        public string FileUrl { get; set; }
 
         public long FileSize { get; set; }
 

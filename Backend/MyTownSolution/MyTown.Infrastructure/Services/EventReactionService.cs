@@ -1,4 +1,4 @@
-﻿using MongoDB.Driver;
+using MongoDB.Driver;
 using MyTown.Application.DTOs.Events;
 using MyTown.Application.Ports.InboundPorts;
 using MyTown.Domain.Enums;
@@ -45,7 +45,7 @@ namespace MyTown.Application.Services
                 .Find(r => r.EventId == eventId && r.UserId == userId)
                 .FirstOrDefaultAsync(cancellationToken);
 
-            
+
             if (existing != null && existing.ReactionType == reactionType)
             {
                 await _mongo.EventReactions.DeleteOneAsync(
@@ -56,7 +56,7 @@ namespace MyTown.Application.Services
                 return new ToggleReactionResultDto { Reacted = false, ReactionType = null, Summary = summary };
             }
 
-           
+
             if (existing != null)
             {
                 var update = Builders<EventReactionDocument>.Update
@@ -67,7 +67,7 @@ namespace MyTown.Application.Services
             }
             else
             {
-                
+
                 await _mongo.EventReactions.InsertOneAsync(new EventReactionDocument
                 {
                     EventId = eventId,

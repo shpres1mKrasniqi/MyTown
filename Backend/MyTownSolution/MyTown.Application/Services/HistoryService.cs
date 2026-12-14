@@ -1,4 +1,4 @@
-﻿using MyTown.Application.DTOs.History;
+using MyTown.Application.DTOs.History;
 using MyTown.Application.Ports.InboundPorts;
 using MyTown.Application.Ports.OutboundPorts;
 using QuestPDF.Fluent;
@@ -87,7 +87,7 @@ namespace MyTown.Application.Services
                 Location = null,
 
             }));
-            
+
 
             if (!string.IsNullOrWhiteSpace(type))
             {

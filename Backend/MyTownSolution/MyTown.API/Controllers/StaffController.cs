@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.Authorization;
 using MyTown.Application.DTOs.Staff;
@@ -20,7 +20,7 @@ namespace MyTown.Api.Controllers
             _staffService = staffService;
         }
 
-      
+
         [HttpPost]
         [Authorize(Policy = Permissions.CanCreateStaff)]
         public async Task<IActionResult> CreateStaff([FromBody] CreateStaffDto dto)
@@ -46,7 +46,7 @@ namespace MyTown.Api.Controllers
             }
         }
 
-      
+
         [HttpGet]
         [Authorize(Policy = Permissions.CanViewStaff)]
         public async Task<IActionResult> GetAllStaff()
@@ -55,7 +55,7 @@ namespace MyTown.Api.Controllers
             return Ok(staff);
         }
 
-     
+
         [HttpGet("{id}")]
         [Authorize(Policy = Permissions.CanViewStaff)]
         public async Task<IActionResult> GetStaffById(int id)
@@ -105,7 +105,7 @@ namespace MyTown.Api.Controllers
             }
         }
 
-      
+
         [HttpDelete("{id}")]
         [Authorize(Policy = Permissions.CanDeleteStaff)]
         public async Task<IActionResult> DeleteStaff(int id)

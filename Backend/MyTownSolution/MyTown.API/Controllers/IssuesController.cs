@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
@@ -13,7 +13,7 @@ namespace MyTown.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    
+
     public class IssuesController : ControllerBase
     {
         private readonly IIssueService _issueService;
@@ -49,7 +49,7 @@ namespace MyTown.API.Controllers
                 await _hub.Clients.All.SendAsync("ProblemCreated", new
                 {
                     message = "Problemi i ri u postua",
-                    issue = result  
+                    issue = result
                 });
 
                 return Ok(result);
@@ -67,7 +67,7 @@ namespace MyTown.API.Controllers
         {
             try
             {
-              
+
                 var result = await _issueService.GetAllAsync();
                 return Ok(result);
             }

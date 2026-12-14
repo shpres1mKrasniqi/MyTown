@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { constructionPermitsService } from "../services/constructionPermitsService";
 import { currentUser } from "../services/authService";
 
-export const useConstructionPermitsStore = create((set, get) => ({
+export const useConstructionPermitsStore = create((set) => ({
   permits: [],
   user: null,
   error: "",
@@ -11,7 +11,7 @@ export const useConstructionPermitsStore = create((set, get) => ({
     try {
       const res = await constructionPermitsService.getAll();
       set({ permits: res.data, error: "" });
-    } catch (err) {
+    } catch {
       set({ error: "Gabim gjatë marrjes së të dhënave" });
     }
   },
@@ -26,29 +26,21 @@ export const useConstructionPermitsStore = create((set, get) => ({
   },
 
   deletePermit: async (id) => {
-    try {
-      await constructionPermitsService.deleteSoft(id);
-      set((state) => ({
-        permits: state.permits.filter((p) => p.id !== id),
-      }));
-    } catch (err) {
-      throw err;
-    }
+    await constructionPermitsService.deleteSoft(id);
+    set((state) => ({
+      permits: state.permits.filter((p) => p.id !== id),
+    }));
   },
 
   updateStatus: async (id, newStatus) => {
-    try {
-      await constructionPermitsService.updateStatus(id, {
-        status: Number(newStatus),
-      });
+    await constructionPermitsService.updateStatus(id, {
+      status: Number(newStatus),
+    });
 
-      set((state) => ({
-        permits: state.permits.map((p) =>
-          p.id === id ? { ...p, status: Number(newStatus) } : p,
-        ),
-      }));
-    } catch (err) {
-      throw err;
-    }
+    set((state) => ({
+      permits: state.permits.map((p) =>
+        p.id === id ? { ...p, status: Number(newStatus) } : p,
+      ),
+    }));
   },
 }));

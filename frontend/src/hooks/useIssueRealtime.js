@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as signalR from "@microsoft/signalr";
+import { hubUrl } from "../config/api";
 
 export default function useIssueRealtime({ fetchIssues, setSocialByIssue }) {
   const connectionRef = useRef(null);
@@ -10,7 +11,7 @@ export default function useIssueRealtime({ fetchIssues, setSocialByIssue }) {
     isStartedRef.current = true;
 
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl("https://localhost:7214/hubs/problems")
+      .withUrl(hubUrl("problems"))
       .withAutomaticReconnect()
       .build();
 

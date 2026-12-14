@@ -7,6 +7,7 @@ import { currentUser } from "../services/authService";
 import { MoreHorizontal, Trash2 } from "lucide-react";
 import { Navigate, useNavigate } from "react-router-dom";
 import DataExchangeToolbar from "../components/DataExchangeToolbar";
+import { hubUrl } from "../config/api";
 
 function ProposalsList() {
   const [proposals, setProposals] = useState([]);
@@ -48,7 +49,7 @@ function ProposalsList() {
     fetchProposals();
 
     const votesConnection = new signalR.HubConnectionBuilder()
-      .withUrl("https://localhost:7214/hubs/votat")
+      .withUrl(hubUrl("votat"))
       .withAutomaticReconnect()
       .build();
 
@@ -61,7 +62,7 @@ function ProposalsList() {
     });
 
     const proposalsConnection = new signalR.HubConnectionBuilder()
-      .withUrl("https://localhost:7214/hubs/proposals")
+      .withUrl(hubUrl("proposals"))
       .withAutomaticReconnect()
       .build();
 

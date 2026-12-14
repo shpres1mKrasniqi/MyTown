@@ -1,4 +1,4 @@
-﻿
+
 
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
@@ -22,12 +22,12 @@ namespace MyTown.Application.Validators
                 .Must(BeValidImage)
                 .WithMessage("Lejohen vetëm formatet JPG, JPEG, PNG dhe WEBP.");
 
-            RuleFor(x=>x.Title)
+            RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Titulli është i detyrueshëm.")
                 .MaximumLength(200).WithMessage("Titulli nuk mund të jetë më i gjatë se 200 karaktere.")
                 .MinimumLength(5).WithMessage("Titulli duhet të jetë të paktën 5 karaktere i gjatë.");
 
-            RuleFor(x=>x.Description)
+            RuleFor(x => x.Description)
                 .NotEmpty().WithMessage("Përshkrimi është i detyrueshëm.")
                 .MinimumLength(10).WithMessage("Përshkrimi duhet të jetë të paktën 10 karaktere i gjatë.")
                 .MaximumLength(1000).WithMessage("Përshkrimi nuk mund të jetë më i gjatë se 1000 karaktere.");
@@ -72,7 +72,7 @@ namespace MyTown.Application.Validators
 
             return allowedExtensions.Contains(extension);
         }
-       
+
 
     }
 }

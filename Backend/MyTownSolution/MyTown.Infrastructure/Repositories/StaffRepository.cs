@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using MyTown.Application.Ports.OutboundPorts;
 using MyTown.Domain.Entities;
 using MyTown.Infrastructure.Persistence.Data;
@@ -24,15 +24,15 @@ namespace MyTown.Infrastructure.Repositories
         public async Task<IEnumerable<StaffProfile>> GetAllAsync()
         {
             return await _context.StaffProfiles
-                .Include(s=> s.User)
-                .Include(s=>s.Department)
+                .Include(s => s.User)
+                .Include(s => s.Department)
                 .Where(s => s.IsDeleted == false).ToListAsync();
         }
         public async Task<StaffProfile> GetByIdAsync(int id)
         {
             return await _context.StaffProfiles
-                .Include(s=>s.User)
-                .Include(s=>s.Department)
+                .Include(s => s.User)
+                .Include(s => s.Department)
                 .FirstOrDefaultAsync(s => s.Id == id && s.IsDeleted == false);
         }
         public async Task<StaffProfile?> GetByUserIdAsync(int userId)
@@ -41,11 +41,11 @@ namespace MyTown.Infrastructure.Repositories
                 .Where(s => s.IsDeleted == false)
                 .FirstOrDefaultAsync(s => s.UserId == userId && s.IsDeleted == false);
         }
-        public async Task<List<StaffProfile>>GetByKomunaIdAsync(int komunaId)
+        public async Task<List<StaffProfile>> GetByKomunaIdAsync(int komunaId)
         {
             return await _context.StaffProfiles
                 .Include(s => s.User)
-                .Include(s =>s.Department)
+                .Include(s => s.Department)
                 .Where(s => s.IsDeleted == false && s.DepartmentId == komunaId)
                 .ToListAsync();
         }

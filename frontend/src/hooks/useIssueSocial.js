@@ -19,10 +19,10 @@ export default function useIssueSocial() {
             likedByMe: likesRes.data.likedByCurrentUser,
             comments: commentsRes.data,
           };
-        } catch (err) {
+        } catch {
           map[issue.id] = { likeCount: 0, likedByMe: false, comments: [] };
         }
-      })
+      }),
     );
     setSocialByIssue(map);
   };

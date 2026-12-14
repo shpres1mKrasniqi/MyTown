@@ -1,4 +1,4 @@
-﻿
+
 
 using Microsoft.EntityFrameworkCore;
 using MyTown.Application.Ports.OutboundPorts;
@@ -24,12 +24,12 @@ namespace MyTown.Infrastructure.Repositories
 
         public async Task<bool> ExistsAsync(int roleId)
         {
-            return await _context.Roles.AnyAsync(r=> r.Id == roleId);
+            return await _context.Roles.AnyAsync(r => r.Id == roleId);
         }
 
         public async Task<Role?> GetRoleByNameAsync(string roleName)
         {
-            return await _context.Roles.FirstOrDefaultAsync(r=>r.Name == roleName);
+            return await _context.Roles.FirstOrDefaultAsync(r => r.Name == roleName);
         }
 
     }

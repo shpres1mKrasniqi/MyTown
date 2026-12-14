@@ -1,4 +1,4 @@
-﻿using MyTown.Domain.Common;
+using MyTown.Domain.Common;
 using MyTown.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -18,17 +18,17 @@ namespace MyTown.Domain.Entities
         public bool IsDeleted { get; private set; }
 
         public StaffProfile StaffProfile { get; private set; }
-        public Komuna Komuna   { get; private set; }
-       
+        public Komuna Komuna { get; private set; }
+
         public ICollection<MyTownFile> Files { get; private set; } = new List<MyTownFile>();
 
         protected Event() { }
 
         public Event(string title, string description, DateTime eventDate, string location, int komunaId, int staffId, int createdBy)
         {
-            if(string.IsNullOrWhiteSpace(title))
+            if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Title is required.", nameof(title));
-            if(string.IsNullOrWhiteSpace(description))
+            if (string.IsNullOrWhiteSpace(description))
                 throw new ArgumentException("Description is required.", nameof(description));
 
             Title = title;
@@ -44,7 +44,7 @@ namespace MyTown.Domain.Entities
         }
         public void Publish(int userId)
         {
-            if(Status !=EventStatus.Draft)
+            if (Status != EventStatus.Draft)
                 throw new InvalidOperationException("Vetem eventet me status: DRAFT mund te publikohen.");
 
             Status = EventStatus.Published;
@@ -52,7 +52,7 @@ namespace MyTown.Domain.Entities
             SetUpdated(userId);
 
         }
-        public void Update(string title, string description, DateTime eventDate,string location, EventStatus status, int userId)
+        public void Update(string title, string description, DateTime eventDate, string location, EventStatus status, int userId)
         {
             Title = title;
             Description = description;
@@ -67,6 +67,6 @@ namespace MyTown.Domain.Entities
             IsDeleted = true;
             SetUpdated(userId);
         }
-      
+
     }
 }

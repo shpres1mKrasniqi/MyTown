@@ -1,4 +1,4 @@
-﻿
+
 
 using Microsoft.EntityFrameworkCore;
 using MyTown.Domain.Entities;
@@ -22,7 +22,7 @@ namespace MyTown.Infrastructure.SeedData
 
             await context.Roles.AddRangeAsync(roles);
             await context.SaveChangesAsync();
-            }
         }
-    
+    }
+
 }

@@ -1,4 +1,4 @@
-﻿
+
 
 using MyTown.Application.DTOs.MeetingRequests;
 using MyTown.Application.Ports.InboundPorts;
@@ -26,9 +26,9 @@ namespace MyTown.Application.Services
         }
 
 
-       public async Task  AddMeetingRequestAsync(AddMeetingRequestDto dto, int citizenId, int komunaId, string ipAddress)
+        public async Task AddMeetingRequestAsync(AddMeetingRequestDto dto, int citizenId, int komunaId, string ipAddress)
         {
-            if(dto == null)
+            if (dto == null)
             {
                 throw new Exception("Format jo valid i kerkeses");
             }
@@ -40,11 +40,11 @@ namespace MyTown.Application.Services
                 dto.Reason,
                 dto.DateOfMeeting);
 
-                await _meetingRequestRepository.AddMeetingRequestAsync(meetingRequest);
+            await _meetingRequestRepository.AddMeetingRequestAsync(meetingRequest);
             await _unitOfWork.SaveChangesAsync();
 
             var staffMembers = await _staffRepository.GetByKomunaIdAsync(meetingRequest.KomunaId);
-            foreach(var staff in staffMembers)
+            foreach (var staff in staffMembers)
             {
                 await _notificationService.CreateNotificationAsync(
                     staff.UserId,
@@ -81,19 +81,19 @@ namespace MyTown.Application.Services
         {
             var meetingRequests = await _meetingRequestRepository.GetMeetingRequestsAsync();
 
-            if (meetingRequests == null || !meetingRequests.Any() )
+            if (meetingRequests == null || !meetingRequests.Any())
             {
                 return new List<MeetingRequestResponseDto>();
             }
 
-                var meetingRequestDtos = meetingRequests.Select(mr => new MeetingRequestResponseDto
-                {
-                    Id = mr.Id,
-                    Title = mr.Title,
-                    Reason = mr.Reason,
-                    Status = mr.Status,
-                    DateOfMeeting = mr.DateOfMeeting
-                }).ToList();
+            var meetingRequestDtos = meetingRequests.Select(mr => new MeetingRequestResponseDto
+            {
+                Id = mr.Id,
+                Title = mr.Title,
+                Reason = mr.Reason,
+                Status = mr.Status,
+                DateOfMeeting = mr.DateOfMeeting
+            }).ToList();
 
             return meetingRequestDtos;
         }
@@ -104,7 +104,7 @@ namespace MyTown.Application.Services
 
             if (meetingRequest == null || meetingRequest.IsDeleted)
             {
-                 throw new Exception("Kërkesa për takim nuk u gjet.");
+                throw new Exception("Kërkesa për takim nuk u gjet.");
             }
 
             return new MeetingRequestResponseDto
@@ -134,7 +134,7 @@ namespace MyTown.Application.Services
 
             meetingRequest.DeleteRequest(citizenId);
 
-             _meetingRequestRepository.DeleteMeetingRequest(meetingRequest);
+            _meetingRequestRepository.DeleteMeetingRequest(meetingRequest);
             await _unitOfWork.SaveChangesAsync();
             var auditLog = new AuditLog
                 (

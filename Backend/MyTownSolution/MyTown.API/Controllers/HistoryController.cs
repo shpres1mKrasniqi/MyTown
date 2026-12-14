@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyTown.Application.Ports.InboundPorts;
@@ -17,7 +17,7 @@ namespace MyTown.API.Controllers
         }
         [HttpGet]
         [Authorize(Policy = "CanViewHistory")]
-        public async Task<IActionResult> GetHistory( [FromQuery] string? type, [FromQuery] DateTime? from, [FromQuery] DateTime? to)
+        public async Task<IActionResult> GetHistory([FromQuery] string? type, [FromQuery] DateTime? from, [FromQuery] DateTime? to)
         {
             try
             {

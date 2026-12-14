@@ -7,31 +7,21 @@ import useAdvancedSearch from "../hooks/useAdvancedSearch";
 import SearchForm from "../components/SearchForm";
 import Pagination from "../components/Pagination";
 import { toast } from "react-toastify";
-import {
-  RefreshCw,
-  Plus,
-  Edit2,
-  Trash2,
-  Users,
-  Loader2,
-} from "lucide-react";
+import { RefreshCw, Plus, Edit2, Trash2, Users, Loader2 } from "lucide-react";
 
 export default function MenaxhoCitizens() {
   const [komunas, setKomunas] = useState([]);
   const navigate = useNavigate();
 
   const { data, totalCount, filters, setFilters, loading, refetch } =
-    useAdvancedSearch(
-    advancedSearchService.searchCitizens,
-    {
+    useAdvancedSearch(advancedSearchService.searchCitizens, {
       pageNumber: 1,
       pageSize: 10,
       firstName: "",
       lastName: "",
       email: "",
       municipalityId: "",
-    },
-  );
+    });
 
   useEffect(() => {
     const loadKomunas = async () => {
@@ -82,8 +72,6 @@ export default function MenaxhoCitizens() {
           >
             <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
           </button>
-
-    
         </div>
       </div>
 

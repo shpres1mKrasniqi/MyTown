@@ -1,4 +1,4 @@
-﻿
+
 
 using Microsoft.IdentityModel.Tokens;
 using MyTown.Application.DTOs.Files;
@@ -261,7 +261,7 @@ namespace MyTown.Application.Services
                     staffId
             );
 
-             _projectPropRepo.UpdateProposalAsync(projektPropozimi);
+            _projectPropRepo.UpdateProposalAsync(projektPropozimi);
 
             if (dto.Files != null && dto.Files.Count > 0)
             {
@@ -299,7 +299,7 @@ namespace MyTown.Application.Services
                 }
             }
 
-            
+
 
             await _auditRepo.AddAsync(new AuditLog(
                staffId,
@@ -311,7 +311,7 @@ namespace MyTown.Application.Services
                ipAddress
                ));
 
-           
+
             await _unitOfWork.SaveChangesAsync();
 
         }
